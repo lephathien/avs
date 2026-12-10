@@ -442,13 +442,19 @@ function home(){const p=prog();const tot=LESSONS.reduce((s,l)=>s+((p.lessons[l.i
  $('#out').onclick=()=>{const m=modal(`<h3>Đổi học sinh?</h3><p>Điểm của ${esc(ST.name)} vẫn được giữ trên máy này.</p><div class="row"><button class="btn ghost" id="no">Ở lại</button><button class="btn pink" id="yes">Đổi</button></div>`);m.querySelector('#no').onclick=()=>m.remove();m.querySelector('#yes').onclick=()=>{m.remove();ST=null;store.set('ic3nhi_student',null);go('')}}}
 
 /* ================= BÀI GIẢNG ================= */
-function lesson(L){let i=0;const draw=()=>{const s=L.slides[i];
+function lesson(L){let i=0,lockT=null,locked=false;const WAIT=7;const seen=new Set();
+ const nxLabel=()=>i<L.slides.length-1?'Tiếp →':'Chơi trắc nghiệm 🎮';
+ const draw=()=>{const s=L.slides[i];clearInterval(lockT);
  const body=s.s?`<section class="sl"><img src="slides/s${s.s}.webp" alt="Slide bài giảng ${i+1}"></section>`:`<section class="sl avs"><h3 class="avh">${s.h}</h3><div class="in">${s.html}</div></section>`;
  app.innerHTML=`<div class="lesson-h"><button class="btn ghost" id="bk">← Trang chủ</button><span class="chip">${L.icon} ${L.n}</span><h2 style="flex:1 1 240px">${L.title}</h2></div>${body}
- <div class="nav"><button class="btn ghost" id="pv" ${i?'':'disabled'}>← Trước</button><div class="dots">${L.slides.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>${i<L.slides.length-1?'<button class="btn" id="nx">Tiếp →</button>':'<button class="btn sun" id="nx">Chơi trắc nghiệm 🎮</button>'}</div>`;
- $('#bk').onclick=()=>go('');$('#pv').onclick=()=>{if(i){i--;beep('tap');draw()}};$('#nx').onclick=()=>{beep('tap');if(i<L.slides.length-1){i++;draw()}else go(L.id+'-quiz')};if(s.init)s.init();
+ <div class="nav"><button class="btn ghost" id="pv" ${i?'':'disabled'}>← Trước</button><div class="dots">${L.slides.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn ${i<L.slides.length-1?'':'sun'}" id="nx"></button></div>`;
+ const nx=$('#nx');
+ if(seen.has(i)){locked=false;nx.textContent=nxLabel()}else{locked=true;let left=WAIT;nx.disabled=true;nx.textContent=`⏳ Đọc bài ${left}s`;
+  lockT=setInterval(()=>{left--;const b=$('#nx');if(!b){clearInterval(lockT);return}if(left>0){b.textContent=`⏳ Đọc bài ${left}s`}else{clearInterval(lockT);locked=false;seen.add(i);b.disabled=false;b.textContent=nxLabel();beep('tap')}},1000)}
+ $('#bk').onclick=()=>{clearInterval(lockT);go('')};$('#pv').onclick=()=>{if(i){i--;beep('tap');draw()}};
+ nx.onclick=()=>{if(locked)return;beep('tap');if(i<L.slides.length-1){i++;draw()}else{clearInterval(lockT);go(L.id+'-quiz')}};if(s.init)s.init();
  const n=L.slides[i+1];if(n&&n.s){const im=new Image();im.src=`slides/s${n.s}.webp`}};
- draw();document.onkeydown=e=>{if(location.hash.slice(1)!==L.id)return;if(e.key==='ArrowRight'&&i<L.slides.length-1){i++;draw()}if(e.key==='ArrowLeft'&&i){i--;draw()}}}
+ draw();document.onkeydown=e=>{if(location.hash.slice(1)!==L.id)return;if(e.key==='ArrowRight'&&!locked&&i<L.slides.length-1){i++;draw()}if(e.key==='ArrowLeft'&&i){i--;draw()}}}
 function initParts(){const say=$('#partsay');const show=k=>{const p=PARTS.find(x=>x[0]===k);if(!p)return;document.querySelectorAll('#bwparts .pt').forEach(e=>e.classList.toggle('hl',e.dataset.p===k&&!!e.dataset.k));document.querySelectorAll('.parts button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));say.textContent=p[1]+'. '+p[2]+': '+p[3];beep('tap')};
  document.querySelectorAll('#bwparts .pt').forEach(e=>e.onclick=()=>show(e.dataset.p));document.querySelectorAll('.parts button').forEach(b=>b.onclick=()=>show(b.dataset.p))}
 function initPlay(){const bw=$('#bwplay'),say=$('#playsay');let tabs=['🌐 Google','📘 IC3'],on=0,n=1;const names=['🎨 Vẽ tranh','📚 Truyện','🧮 Toán vui','🎵 Âm nhạc','🌍 Bản đồ'];
