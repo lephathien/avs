@@ -64,13 +64,15 @@ const PUZZLE_IMG={b14:'s14',b15:'s20',b16:'s29',all:'s12'};
 /* ================= KHUNG CHUNG ================= */
 const GAMELIST=[
  {id:'xep-hinh',hidden:true,name:'Xếp hình bí ẩn',icon:'🧩',color:'linear-gradient(135deg,#ff9f43,#ff6b8b)',desc:'Trả lời đúng để nhận mảnh ghép, ghép lại thành bức tranh trong bài học.'},
- {id:'dua-xe',name:'Đua xe tri thức',icon:'🏎️',color:'linear-gradient(135deg,#ff4d4d,#ff9f43)',desc:'Lái xe vào làn có đáp án đúng để tăng tốc, về đích trước xe Robot!'},
+ {id:'dua-xe',lesson:'b14',name:'Đua xe tri thức',icon:'🏎️',color:'linear-gradient(135deg,#ff4d4d,#ff9f43)',desc:'Lái xe vào làn có đáp án đúng để tăng tốc, về đích trước xe Robot!'},
  {id:'ban-bong',hidden:true,name:'Bắn bóng bay',icon:'🎈',color:'linear-gradient(135deg,#8a6cff,#ff6bd5)',desc:'Chạm vào quả bóng mang đáp án đúng trước khi bóng bay mất!'},
- {id:'vong-quay',name:'Vòng quay may mắn',icon:'🎡',color:'linear-gradient(135deg,#2ecf9a,#3aa0ff)',desc:'Quay vòng quay, đoán từng chữ cái của từ khoá tin học.'},
- {id:'chuong-vang',name:'Leo tháp chuông vàng',icon:'🔔',color:'linear-gradient(135deg,#ffc93c,#ff9f43)',desc:'Trả lời đúng liên tiếp để leo lên đỉnh tháp và rung chuông vàng!'}];
+ {id:'vong-quay',lesson:'b15',name:'Vòng quay may mắn',icon:'🎡',color:'linear-gradient(135deg,#2ecf9a,#3aa0ff)',desc:'Quay vòng quay, đoán từng chữ cái của từ khoá tin học.'},
+ {id:'chuong-vang',lesson:'b16',name:'Leo tháp chuông vàng',icon:'🔔',color:'linear-gradient(135deg,#ffc93c,#ff9f43)',desc:'Trả lời đúng liên tiếp để leo lên đỉnh tháp và rung chuông vàng!'}];
 G.list=GAMELIST.filter(g=>!g.hidden);   // bỏ hidden:true để mở lại game
 const done=lid=>{const p=C.prog();return lid==='all'?C.LESSONS.every(l=>p.lessons[l.id]):!!p.lessons[lid]};
 G.anyDone=()=>{C=C||window.IC3;return C.LESSONS.some(l=>done(l.id))};
+G.unlocked=g=>{C=C||window.IC3;return done(g.lesson)};
+G.lessonName=g=>{C=C||window.IC3;const L=C.LESSONS.find(l=>l.id===g.lesson);return L?L.n:''};
 function stop(){if(G._rs){removeEventListener('resize',G._rs);G._rs=null}timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[];if(raf)cancelAnimationFrame(raf);raf=null;if(keyH)removeEventListener('keydown',keyH);keyH=null;stopMusic()}
 G.stop=stop;
 const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t};
@@ -88,13 +90,15 @@ function endScreen(g,lid,score,title,sub,good){stop();const b=saveBest(g.id,lid,
 function qPanel(q,colors){return `<div class="gm-q">${C.esc(q.q)}</div><div class="gm-opts">${q.o.map((o,k)=>`<div class="gm-opt" style="--oc:${colors[k]}"><b>${'ABCD'[k]}</b><span>${C.esc(o)}</span></div>`).join('')}</div>`}
 const COL=['#3aa0ff','#ff6b8b','#2ecf9a','#ffb020'];
 
-/* màn chọn bài */
+/* mỗi bài một game: mở khoá khi học xong bài */
+const card=g=>{const u=G.unlocked(g);return`<button class="isl" style="background:${g.color};min-height:150px;${u?'':'filter:grayscale(.7);opacity:.75'}" data-g="${g.id}"><span class="big">${u?g.icon:'🔒'}</span><span class="n">${G.lessonName(g)}</span><h3>${g.name}</h3><p>${u?g.desc:'Học xong '+G.lessonName(g)+' và chơi trắc nghiệm để mở khoá game này.'}</p><span class="st" style="font-size:16px">${u?'🏅 Kỷ lục: '+G.best(g.id):'🔒 Chưa mở khoá'}</span></button>`};
+G.card=card;
 G.open=function(rest){C=window.IC3;stop();
- if(rest===''||rest==='game'){return hub()}
  const g=G.list.find(x=>x.id===rest);if(!g)return hub();
- C.app.innerHTML=`<div class="gm-top"><button class="btn ghost" id="gback">← Game mini</button></div><section class="card hero"><div><span class="chip">${g.icon} Game mini</span><h1 style="margin-top:10px">${g.name}</h1><p>${g.desc}</p><h3 style="margin:16px 0 10px">Em muốn ôn bài nào?</h3><div class="gm-pick">${C.LESSONS.map(l=>`<button class="btn ghost" data-l="${l.id}" ${done(l.id)?'':'disabled'}>${done(l.id)?l.icon:'🔒'} ${l.n}</button>`).join('')}<button class="btn sun" data-l="all" ${done('all')?'':'disabled'}>${done('all')?'🌈':'🔒'} Tất cả bài học</button></div><p style="color:var(--mute);font-weight:700">🔒 Em học xong bài và chơi trắc nghiệm của bài đó thì game của bài sẽ mở khoá. Học xong cả 3 tiết sẽ mở chế độ Tất cả bài học.</p></div><div class="gm-hero" style="background:${g.color}"><span>${g.icon}</span></div></section>`;
- $('#gback').onclick=()=>C.go('game');C.app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(!done(b.dataset.l))return;try{ac()}catch(e){}play(g,b.dataset.l)})};
-function hub(){C.app.innerHTML=`<div class="gm-top"><button class="btn ghost" id="gback">← Trang chủ</button></div><section class="sec" style="margin-top:0"><h2>🎮 Game mini vừa học vừa chơi</h2>${G.anyDone()?'':'<p class="note">🔒 Em hãy học xong Bài 14 và chơi trắc nghiệm để mở khoá game nhé!</p>'}<div class="grid">${G.list.map(g=>`<button class="isl" style="background:${g.color}" data-g="${g.id}"><span class="big">${g.icon}</span><span class="n">Game mini</span><h3>${g.name}</h3><p>${g.desc}</p><span class="st" style="font-size:16px">🏅 Kỷ lục: ${G.best(g.id)}</span></button>`).join('')}</div></section>`;
+ if(!G.unlocked(g)){C.app.innerHTML=`<div class="gm-top"><button class="btn ghost" id="gback">← Game mini</button></div><section class="card hero"><div><span class="chip">🔒 ${G.lessonName(g)}</span><h1 style="margin-top:10px">${g.name}</h1><p>Em hãy học xong <b>${G.lessonName(g)}</b> và chơi hết phần trắc nghiệm của bài để mở khoá game này nhé!</p><button class="btn sun" id="tolesson">📖 Học ${G.lessonName(g)}</button></div><div class="gm-hero" style="background:${g.color};filter:grayscale(.6)"><span>🔒</span></div></section>`;$('#gback').onclick=()=>C.go('game');$('#tolesson').onclick=()=>C.go(g.lesson);return}
+ C.app.innerHTML=`<div class="gm-top"><button class="btn ghost" id="gback">← Game mini</button></div><section class="card hero"><div><span class="chip">${g.icon} ${G.lessonName(g)}</span><h1 style="margin-top:10px">${g.name}</h1><p>${g.desc}</p><button class="btn sun" id="gstart" style="font-size:24px;min-height:60px">▶ Bắt đầu chơi</button><p>🏅 Kỷ lục của em: <b>${G.best(g.id)}</b></p></div><div class="gm-hero" style="background:${g.color}"><span>${g.icon}</span></div></section>`;
+ $('#gback').onclick=()=>C.go('game');$('#gstart').onclick=()=>{try{ac()}catch(e){}play(g,g.lesson)}};
+function hub(){C.app.innerHTML=`<div class="gm-top"><button class="btn ghost" id="gback">← Trang chủ</button></div><section class="sec" style="margin-top:0"><h2>🎮 Game mini: mỗi bài một game</h2><div class="grid">${G.list.map(card).join('')}</div></section>`;
  $('#gback').onclick=()=>C.go('');C.app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>C.go('game-'+b.dataset.g))}
 function play(g,lid){stop();({'xep-hinh':puzzle,'dua-xe':race,'ban-bong':balloons,'vong-quay':wheel,'chuong-vang':tower})[g.id](g,lid);scrollTo(0,0)}
 
