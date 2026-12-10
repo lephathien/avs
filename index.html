@@ -442,7 +442,7 @@ function home(){const p=prog();const tot=LESSONS.reduce((s,l)=>s+((p.lessons[l.i
  $('#out').onclick=()=>{const m=modal(`<h3>Đổi học sinh?</h3><p>Điểm của ${esc(ST.name)} vẫn được giữ trên máy này.</p><div class="row"><button class="btn ghost" id="no">Ở lại</button><button class="btn pink" id="yes">Đổi</button></div>`);m.querySelector('#no').onclick=()=>m.remove();m.querySelector('#yes').onclick=()=>{m.remove();ST=null;store.set('ic3nhi_student',null);go('')}}}
 
 /* ================= BÀI GIẢNG ================= */
-function lesson(L){let i=0,lockT=null,locked=false;const WAIT=7;const seen=new Set();
+function lesson(L){let i=0,lockT=null,locked=false;const WAIT=10;const seen=new Set();
  const nxLabel=()=>i<L.slides.length-1?'Tiếp →':'Chơi trắc nghiệm 🎮';
  const draw=()=>{const s=L.slides[i];clearInterval(lockT);
  const body=s.s?`<section class="sl"><img src="slides/s${s.s}.webp" alt="Slide bài giảng ${i+1}"></section>`:`<section class="sl avs"><h3 class="avh">${s.h}</h3><div class="in">${s.html}</div></section>`;
