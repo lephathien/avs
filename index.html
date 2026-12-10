@@ -83,6 +83,12 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0 10px}
 .nav{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
 .dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
 .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--sky);width:28px;border-radius:8px}
+.tutor{display:flex;align-items:flex-end;gap:10px;margin:0 0 14px}
+.tutor-owl{flex:none;width:clamp(70px,10vw,96px)}.tutor-owl .owl{max-width:none}
+.bubble{position:relative;flex:1;text-align:left;background:var(--card);border:3px solid var(--sky);border-radius:22px 22px 22px 6px;padding:10px 16px 12px;font:600 clamp(16px,2.2vw,19px)/1.4 Nunito,sans-serif;color:var(--ink);box-shadow:0 5px 0 light-dark(#cfe6ff,#24406f);min-height:64px;cursor:pointer}
+.bubble b{display:block;font:800 14px "Baloo 2",sans-serif;color:var(--sky)}
+.bubble .caret{display:none;width:3px;height:1.1em;background:var(--sky);vertical-align:-3px;margin-left:2px;animation:blinkc .7s steps(1) infinite}
+.bubble.typing .caret{display:inline-block}@keyframes blinkc{50%{opacity:0}}
 /* slide AVS */
 .sl{border-radius:22px;overflow:hidden;box-shadow:0 10px 0 var(--line);border:2px solid var(--line);background:#fff}
 .sl>img{display:block;width:100%;aspect-ratio:16/9}
@@ -235,7 +241,7 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
 .hist{width:100%;border-collapse:collapse;font-size:15px}.hist td,.hist th{padding:8px;border-bottom:1px solid var(--line);text-align:left}.hist td.r{text-align:right;white-space:nowrap}
 @media(max-width:700px){.hero,.slide .two{grid-template-columns:1fr}.owl{max-width:200px}.match{grid-template-columns:1fr 1fr;gap:8px}.mi{font-size:13px;padding:6px 8px}.bw .tab{flex-basis:80px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){.nav .dots{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -380,6 +386,32 @@ quiz:[
  {t:'part',q:'Chạm vào biểu tượng ngôi sao để đánh dấu trang này.',a:'star'}
 ]}];
 
+const SAY={
+b14:['Chào cả lớp! Cú Bông đây 🦉 Hôm nay mình cùng khám phá Trang Web và Trình duyệt Web nha!',
+ 'Bài hôm nay có 2 phần nè: Trình duyệt Web và các thành phần của trang Web. Bắt đầu thôi!',
+ 'Trình duyệt Web là chương trình giúp em vào trang Web để học, tìm tin và giải trí đó. Em thấy logo nào quen không?',
+ 'Mỗi trình duyệt có một "bố mẹ" riêng nè: Safari của Apple, Chrome của Google, Firefox của Mozilla, Edge của Microsoft!',
+ 'Cửa sổ trình duyệt có 6 phần quan trọng. Em nhìn kỹ các số từ 1 đến 6 nhé!',
+ 'Đến lượt em! Chạm vào từng số màu hồng để Bông kể tên từng phần nha 👆',
+ 'Thanh địa chỉ nằm ở trên cùng. Đây là nơi em gõ địa chỉ trang Web muốn vào đó!',
+ 'Mỗi trang Web có một địa chỉ riêng gọi là URL. Nhớ gõ thật chính xác rồi nhấn Enter nha!',
+ 'Tiêu đề trang Web giống như tên của trang đó. Em thấy nó trên thẻ Tab và trong kết quả tìm kiếm!'],
+b15:['Yay, tiết 2 rồi! Hôm nay Bông dạy em về những chiếc thẻ (Tab) xinh xinh nha 🗂️',
+ 'Tiết này có 2 phần: thẻ Tab dùng để làm gì, và cách thêm, đóng, chuyển thẻ!',
+ 'Nhờ có thẻ Tab, em mở được nhiều trang Web cùng lúc trên một trình duyệt. Tiện ghê!',
+ 'Muốn thêm thẻ mới? Bấm dấu cộng (+) hoặc nhấn Ctrl + T. T là Tab đó!',
+ 'Muốn đóng thẻ? Bấm dấu X hoặc nhấn Ctrl + W. Dễ ợt luôn!',
+ 'Muốn chuyển sang thẻ khác? Bấm vào thẻ đó hoặc nhấn Ctrl + Tab nha!',
+ 'Giờ em thử làm nè: bấm +, bấm × và bấm vào thẻ khác xem sao 😄',
+ 'Cùng ôn 3 phím thần kỳ nào: Ctrl + T thêm, Ctrl + W đóng, Ctrl + Tab chuyển thẻ!'],
+b16:['Tiết 3 tới rồi! Hôm nay mình học Lịch sử duyệt Web và Bookmarks nha ⭐',
+ 'Hai phần hôm nay: 1 là Lịch sử duyệt Web, 2 là Bookmarks/Favorites. Sẵn sàng chưa nè?',
+ 'Lịch sử duyệt Web là danh sách các trang em đã ghé thăm. Trình duyệt nhớ giùm em đó!',
+ 'Cách 1 siêu nhanh: nhấn Ctrl + H để mở lịch sử. H là History nha!',
+ 'Cách 2: bấm dấu ba chấm ở góc phải, rồi chọn History. Hai bước thôi!',
+ 'Trang lịch sử cho em biết ngày, giờ và danh sách các trang em đã vào đó!',
+ 'Trang nào em thích thì đánh dấu lại để mở nhanh nha. Chrome gọi là Bookmarks, Edge gọi là Favorites!',
+ 'Đánh dấu trang nè: mở trang, bấm ngôi sao hoặc Ctrl + D, đặt tên, chọn Done. Xong rồi đó! 🎉']};
 /* Bài thi cuối khoá: học sinh tự mở link IIG và nhập mật khẩu */
 const EXAMS=[
  {id:'t1',title:'Test 1',topic:'Chủ đề 1',url:'https://ic3review.iigvietnam.edu.vn/newdata/GS6SparkL1/GS6SparkL1-CD1-T1%20%28Published%29/index.html',pw:'25103011'},
@@ -446,15 +478,22 @@ function lesson(L){let i=0,lockT=null,locked=false;const WAIT=10;const seen=new 
  const nxLabel=()=>i<L.slides.length-1?'Tiếp →':'Chơi trắc nghiệm 🎮';
  const draw=()=>{const s=L.slides[i];clearInterval(lockT);
  const body=s.s?`<section class="sl"><img src="slides/s${s.s}.webp" alt="Slide bài giảng ${i+1}"></section>`:`<section class="sl avs"><h3 class="avh">${s.h}</h3><div class="in">${s.html}</div></section>`;
- app.innerHTML=`<div class="lesson-h"><button class="btn ghost" id="bk">← Trang chủ</button><span class="chip">${L.icon} ${L.n}</span><h2 style="flex:1 1 240px">${L.title}</h2></div>${body}
+ const say=(SAY[L.id]||[])[i]||'';
+ app.innerHTML=`<div class="lesson-h"><button class="btn ghost" id="bk">← Trang chủ</button><span class="chip">${L.icon} ${L.n}</span><h2 style="flex:1 1 240px">${L.title}</h2></div>${say?`<div class="tutor"><div class="tutor-owl">${owl(i%3===2?'grad':'happy')}</div><button class="bubble" id="bub" aria-label="Lời cú Bông"><b>Cú Bông</b><span id="say"></span><i class="caret"></i></button></div>`:''}${body}
  <div class="nav"><button class="btn ghost" id="pv" ${i?'':'disabled'}>← Trước</button><div class="dots">${L.slides.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn ${i<L.slides.length-1?'':'sun'}" id="nx"></button></div>`;
- const nx=$('#nx');
+ const nx=$('#nx');typeSay(say);
  if(seen.has(i)){locked=false;nx.textContent=nxLabel()}else{locked=true;let left=WAIT;nx.disabled=true;nx.textContent=`⏳ Đọc bài ${left}s`;
   lockT=setInterval(()=>{left--;const b=$('#nx');if(!b){clearInterval(lockT);return}if(left>0){b.textContent=`⏳ Đọc bài ${left}s`}else{clearInterval(lockT);locked=false;seen.add(i);b.disabled=false;b.textContent=nxLabel();beep('tap')}},1000)}
  $('#bk').onclick=()=>{clearInterval(lockT);go('')};$('#pv').onclick=()=>{if(i){i--;beep('tap');draw()}};
  nx.onclick=()=>{if(locked)return;beep('tap');if(i<L.slides.length-1){i++;draw()}else{clearInterval(lockT);go(L.id+'-quiz')}};if(s.init)s.init();
  const n=L.slides[i+1];if(n&&n.s){const im=new Image();im.src=`slides/s${n.s}.webp`}};
  draw();document.onkeydown=e=>{if(location.hash.slice(1)!==L.id)return;if(e.key==='ArrowRight'&&!locked&&i<L.slides.length-1){i++;draw()}if(e.key==='ArrowLeft'&&i){i--;draw()}}}
+let typeT=null;
+function typeSay(t){clearInterval(typeT);const el=$('#say');if(!el)return;const ch=[...t];let k=0;el.textContent='';const bub=$('#bub');bub.classList.add('typing');
+ const fin=()=>{clearInterval(typeT);el.textContent=t;bub.classList.remove('typing')};bub.onclick=fin;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return fin();
+ typeT=setInterval(()=>{if(!document.body.contains(el))return clearInterval(typeT);el.textContent+=ch[k++]||'';if(k%3===0&&sound)beepSoft();if(k>=ch.length)fin()},38)}
+function beepSoft(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=700+Math.random()*300;g.gain.setValueAtTime(.025,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.05);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.06)}catch(e){}}
 function initParts(){const say=$('#partsay');const show=k=>{const p=PARTS.find(x=>x[0]===k);if(!p)return;document.querySelectorAll('#bwparts .pt').forEach(e=>e.classList.toggle('hl',e.dataset.p===k&&!!e.dataset.k));document.querySelectorAll('.parts button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));say.textContent=p[1]+'. '+p[2]+': '+p[3];beep('tap')};
  document.querySelectorAll('#bwparts .pt').forEach(e=>e.onclick=()=>show(e.dataset.p));document.querySelectorAll('.parts button').forEach(b=>b.onclick=()=>show(b.dataset.p))}
 function initPlay(){const bw=$('#bwplay'),say=$('#playsay');let tabs=['🌐 Google','📘 IC3'],on=0,n=1;const names=['🎨 Vẽ tranh','📚 Truyện','🧮 Toán vui','🎵 Âm nhạc','🌍 Bản đồ'];
