@@ -95,6 +95,64 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0 10px}
 .agenda div{display:flex;align-items:center;gap:18px;font:700 clamp(20px,3vw,30px)/1.2 "Times New Roman",serif;color:#1663b3}
 .agenda b{flex:none;width:clamp(56px,8vw,84px);aspect-ratio:1;border-radius:50%;border:3px solid #1d2a4d;display:grid;place-items:center;font-size:1.4em;color:#1d2a4d;background:#fff}
 .agenda span{background:linear-gradient(90deg,#e8eef7,transparent);padding:10px 16px;border-radius:0 40px 40px 0;flex:1}
+/* game mini */
+.gm-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.gm-stage{background:var(--card);border:2px solid var(--line);border-radius:28px;box-shadow:0 10px 0 var(--line);padding:clamp(14px,2.5vw,26px);position:relative;overflow:hidden}
+.gm-stage::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--gc)}
+.gm-hero{border-radius:28px;min-height:240px;display:grid;place-items:center;font-size:120px;box-shadow:0 10px 0 #0002}.gm-hero span{animation:bob 2.4s ease-in-out infinite;display:block}
+.gm-pick{display:flex;flex-wrap:wrap;gap:10px}
+.gm-q{font:700 clamp(19px,2.6vw,24px)/1.25 "Baloo 2",sans-serif;margin:6px 0 12px}
+.gm-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.gm-opt{display:flex;gap:10px;align-items:center;text-align:left;border:3px solid var(--oc);background:var(--bg);border-radius:16px;padding:8px 12px;font-weight:700;min-height:52px;font-size:15px;color:var(--ink);transition:transform .15s,opacity .2s}
+button.gm-opt:hover:not(:disabled){transform:translateY(-3px)}
+.gm-opt b{flex:none;width:32px;height:32px;border-radius:10px;background:var(--oc);color:#fff;display:grid;place-items:center;font-family:"Baloo 2";font-size:18px}
+.gm-opt.ok{background:light-dark(#dcfff1,#174a3b);border-color:var(--mint);transform:scale(1.03)}.gm-opt.bad{background:light-dark(#ffe3ea,#4d1f2c);border-color:var(--pink);animation:shake .4s}.gm-opt.dim{opacity:.4}
+.gm-end{text-align:center;padding:10px}.gm-score{font:800 clamp(44px,8vw,64px)/1 "Baloo 2";color:var(--sky);margin:10px 0}
+.gm-side{min-width:0}
+.pz-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.pz-board{display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:16/9;gap:3px;background:var(--line);border-radius:16px;overflow:hidden;border:4px solid var(--line)}
+.pz-slot{background:light-dark(#f1f6ff,#14264a);display:grid;place-items:center;cursor:pointer;position:relative}
+.pz-slot:not(.done)::after{content:"?";font:800 28px "Baloo 2";color:var(--line)}
+.pz-slot.done{animation:pop .4s}.pz-slot.nope{background:light-dark(#ffe3ea,#4d1f2c)}
+.pz-tray{display:flex;flex-wrap:wrap;gap:10px;min-height:86px;margin-top:12px;padding:10px;border:3px dashed var(--line);border-radius:16px;align-items:center}
+.pz-hint{color:var(--mute);font-weight:700}
+.pz-piece{width:120px;aspect-ratio:16/9;border-radius:10px;border:3px solid #fff;box-shadow:0 4px 0 var(--line);animation:pop .4s}
+.pz-piece.sel{outline:4px solid var(--sun);transform:translateY(-4px)}
+.rc-track{margin:8px 0 12px}.rc-bar{position:relative;height:40px;border-radius:999px;background:repeating-linear-gradient(90deg,var(--line) 0 18px,transparent 18px 36px),var(--bg);border:2px solid var(--line)}
+.rc-bar i{position:absolute;top:2px;font-size:26px;font-style:normal;transition:left .3s;transform:scaleX(-1)}.rc-bar #bot{top:6px;font-size:22px;transform:none;opacity:.85}.rc-bar span{position:absolute;right:8px;top:4px;font-size:24px}
+.rc-wrap{position:relative;margin-top:12px}#rc{display:block;width:100%;height:min(52vh,460px);border-radius:20px;touch-action:none}
+.rc-cd{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(48px,10vw,90px) "Baloo 2";color:#fff;text-shadow:0 5px 0 #1d2a4d;pointer-events:none}
+.rc-ctl{display:flex;justify-content:space-between;gap:12px;margin-top:12px}.rc-ctl .btn{flex:1;font-size:30px;min-height:60px}
+.bb-sky{position:relative;height:min(58vh,440px);margin-top:12px;border-radius:20px;overflow:hidden;background:linear-gradient(#7cc8ff,#d4f0ff)}
+.bb-cloud{position:absolute;width:160px;height:50px;background:#fff;border-radius:50px;opacity:.85;animation:cloud 30s linear infinite}.bb-cloud::before{content:"";position:absolute;width:70px;height:70px;background:#fff;border-radius:50%;left:30px;top:-35px}
+@keyframes cloud{to{transform:translateX(130vw)}}
+.bb{position:absolute;bottom:-150px;width:clamp(74px,14vw,104px);aspect-ratio:.82;border:0;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff9 0 10%,transparent 24%),var(--bc);box-shadow:inset -8px -10px 0 #0002;animation:rise linear forwards;display:grid;place-items:center;color:#fff;font:800 clamp(30px,5vw,44px) "Baloo 2";text-shadow:0 3px 0 #0003;padding:0}
+.bb::after{content:"";position:absolute;bottom:-46px;left:50%;width:2px;height:46px;background:#fff8}
+.bb>span{margin-top:-8px}
+@keyframes rise{0%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(calc(-1 * min(29vh,220px))) rotate(4deg)}100%{transform:translateY(calc(-1 * min(58vh,440px) - 170px)) rotate(-4deg)}}
+.bb.popped{animation:none;transform:scale(1.6);opacity:0;transition:.2s;pointer-events:none}.bb.fly{animation-duration:1s!important}
+.bb-p{position:absolute;width:10px;height:10px;border-radius:50%;animation:burst .6s ease-out forwards;pointer-events:none}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.wh-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:center;margin-top:10px}
+.wh-left{position:relative;text-align:center}.wh-left canvas{width:100%;max-width:400px;aspect-ratio:1;filter:drop-shadow(0 8px 0 #0002)}
+.wh-pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--pink);z-index:2;filter:drop-shadow(0 3px 0 #0003)}
+.wh-val{font-weight:800;margin-top:10px;min-height:28px}
+.wh-hint{background:light-dark(#fff6d8,#3b3420);border:3px dashed var(--sun);border-radius:16px;padding:10px 14px;font-weight:700}
+.wh-board{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:14px 0}
+.wh-word{display:flex;gap:5px}.wh-word span{width:clamp(30px,5vw,42px);aspect-ratio:.8;border-radius:10px;background:var(--grape);display:grid;place-items:center;font:800 clamp(20px,3vw,28px) "Baloo 2";color:#fff;box-shadow:0 4px 0 #5a43c9}
+.wh-word span.on{background:#fff;color:var(--grape);border:3px solid var(--grape);animation:pop .4s}
+.wh-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.wh-keys button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font:800 18px "Baloo 2";box-shadow:0 3px 0 var(--line)}.wh-keys button:disabled{opacity:.3}
+.wh-solve{display:flex;gap:8px;margin-top:12px}.wh-solve .inp{min-height:48px}
+.tw-wrap{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start}
+.tw-tower{display:flex;flex-direction:column;gap:6px;position:relative;padding-top:70px}
+.tw-step{height:34px;border-radius:10px;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font:800 16px "Baloo 2";color:var(--mute);margin:0 calc(var(--i,0)*1px)}
+.tw-step.done{background:linear-gradient(90deg,#ffc93c,#ff9f43);color:#4a3200;border-color:#e2a400}
+.tw-step.cur{outline:4px solid var(--sky);color:var(--sky);animation:pulse 1s infinite}
+.tw-bell{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:56px;filter:grayscale(.6)}
+.tw-bell.ring{filter:none;animation:ring .25s 10 alternate}@keyframes ring{from{transform:translateX(-50%) rotate(-25deg) scale(1.3)}to{transform:translateX(-50%) rotate(25deg) scale(1.3)}}
+.tw-time{height:14px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:8px}.tw-time i{display:block;height:100%;width:100%;background:var(--mint);transition:width .1s linear}.tw-time i.low{background:var(--pink)}
+@media(max-width:700px){.pz-wrap,.wh-wrap{grid-template-columns:1fr}.tw-wrap{grid-template-columns:70px minmax(0,1fr);gap:12px}.tw-step{height:26px;font-size:13px}.tw-bell{font-size:40px}.tw-tower{padding-top:52px}.pz-piece{width:90px}}
 /* browser mock */
 .bw{border-radius:16px;border:3px solid #6b5bd6;background:#fff;color:#333;font-size:14px;user-select:none}
 .bw .tbar{border-radius:12px 12px 0 0;background:#6b5bd6;display:flex;align-items:flex-end;gap:4px;padding:8px 8px 0;position:relative}
@@ -205,6 +263,7 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
  </defs>
 </svg>
 
+<script src="games.js"></script>
 <script>
 {
 /* ================= DỮ LIỆU ================= */
@@ -352,8 +411,9 @@ $('#home').onclick=()=>go('');
 
 /* ================= ĐIỀU HƯỚNG ================= */
 function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
-function route(){if(TIMER){clearInterval(TIMER);TIMER=null}setWho();const h=location.hash.slice(1);scrollTo(0,0);
+function route(){if(TIMER){clearInterval(TIMER);TIMER=null}window.GAMES&&GAMES.stop();setWho();const h=location.hash.slice(1);scrollTo(0,0);
  if(!ST)return welcome();
+ if(h==='game'||h.startsWith('game-'))return window.GAMES?GAMES.open(h.replace(/^game-?/,'')):home();
  const L=LESSONS.find(l=>h===l.id);if(L)return lesson(L);
  const Q=LESSONS.find(l=>h===l.id+'-quiz');if(Q)return quiz(Q);
  if(h==='ket-qua')return history();
@@ -369,10 +429,11 @@ function welcome(){app.innerHTML=`<section class="card hero"><div><h1>Chào bạ
 
 /* ================= TRANG CHỦ ================= */
 function home(){const p=prog();const tot=LESSONS.reduce((s,l)=>s+((p.lessons[l.id]||{}).stars||0),0);
- app.innerHTML=`<section class="card hero"><div><h1>Xin chào, ${esc(ST.name.split(' ').pop())}!</h1><p>Học xong mỗi bài, em chơi trò chơi trắc nghiệm để nhận sao ⭐. Khi đã sẵn sàng, em vào phần <b>Thi cuối khoá</b> ở cuối trang nhé!</p>
+ app.innerHTML=`<section class="card hero"><div><h1>Xin chào, ${esc(ST.name.split(' ').pop())}!</h1><p>Học xong mỗi bài, em chơi trò chơi trắc nghiệm để nhận sao ⭐. Em còn có <b>Game mini</b> để vừa học vừa chơi, và phần <b>Thi cuối khoá</b> ở cuối trang nhé!</p>
  <div class="hud"><span class="chip">⭐ ${tot} / ${LESSONS.length*3} sao</span></div>
  <div class="row" style="justify-content:flex-start"><button class="btn" id="go1">Học tiếp ➜</button><button class="btn ghost" id="hist">📋 Kết quả của em</button><button class="btn ghost" id="out">Đổi học sinh</button></div></div><div>${owl(tot>=6?'grad':'happy')}</div></section>
  <section class="sec"><h2>🏝️ Các bài học</h2><div class="grid">${LESSONS.map(l=>{const r=p.lessons[l.id]||{};return`<button class="isl" style="background:${l.color}" data-go="${l.id}"><span class="big">${l.icon}</span><span class="n">${l.n}</span><h3>${l.title}</h3><p>${l.sub}</p><span class="st">${starStr(r.stars||0)}${r.best!=null?` <small style="font-size:15px">Điểm cao nhất: ${r.best}</small>`:''}</span></button>`}).join('')}</div></section>
+ <section class="sec"><h2>🎮 Game mini vừa học vừa chơi</h2><div class="grid">${(window.GAMES?GAMES.list:[]).map(g=>`<button class="isl" style="background:${g.color};min-height:150px" data-go="game-${g.id}"><span class="big">${g.icon}</span><span class="n">Game mini</span><h3>${g.name}</h3><p>${g.desc}</p></button>`).join('')}</div></section>
  <section class="sec"><h2>🏆 Thi cuối khoá</h2><div class="card"><p style="margin-top:0">Em bấm <b>Mở bài thi</b>, trang thi sẽ hỏi mật khẩu. Em nhập đúng <b>mật khẩu</b> ghi bên cạnh rồi bấm <b>OK</b> nhé!</p><div class="grid">${EXAMS.map(e=>`<div class="isl exam" style="min-height:0"><span class="big">⏱️</span><span class="n">${e.topic}</span><h3>${e.title}</h3><p>Mật khẩu:</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="bx" style="font-size:30px;background:#fff;color:#4b3bb8;border-radius:14px;padding:2px 14px;letter-spacing:2px">${e.pw}</span><button class="chip" data-cp="${e.pw}" style="color:var(--ink)">📋 Sao chép</button></div><a class="btn sun" style="margin-top:12px;text-decoration:none" href="${e.url}" target="_blank" rel="noopener">Mở bài thi ➜</a></div>`).join('')}</div></div></section>`;
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{beep('tap');go(b.dataset.go)});
  app.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.cp).then(()=>{b.textContent='✔ Đã chép'}).catch(()=>{b.textContent='Hãy tự gõ nhé'})});
@@ -457,6 +518,7 @@ function history(){const p=prog();const log=(p.log||[]).slice().reverse();
  `;
  $('#bk').onclick=()=>go('')}
 
+window.IC3={LESSONS,go,owl,confetti,shuffle,esc,prog,saveProg,app,sound:()=>sound};
 route();
 }
 </script>
