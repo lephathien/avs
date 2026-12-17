@@ -75,7 +75,8 @@ const GAMELIST=[
  {id:'chuot-chui',name:'Đập chuột chũi',icon:'🔨',color:'linear-gradient(135deg,#ff9f43,#c0753a)',desc:'Đập thật nhanh vào chú chuột mang đáp án đúng!'},
  {id:'xep-hinh',hidden:true,name:'Xếp hình bí ẩn',icon:'🧩',color:'linear-gradient(135deg,#ff9f43,#ff6b8b)',desc:'Trả lời đúng để nhận mảnh ghép, ghép lại thành bức tranh trong bài học.'}];
 G.list=GAMELIST.filter(g=>!g.hidden);   // bỏ hidden:true để mở lại game
-const done=lid=>{const p=C.prog();const ok=id=>!!(p.lessons[id]&&p.lessons[id].perfect);return lid==='all'?C.LESSONS.every(l=>ok(l.id)):ok(lid)};
+const UNLOCK_ALL=true;   // TẠM THỜI mở khoá tất cả game để xem thử; đổi thành false để khoá lại
+const done=lid=>{if(UNLOCK_ALL)return true;const p=C.prog();const ok=id=>!!(p.lessons[id]&&p.lessons[id].perfect);return lid==='all'?C.LESSONS.every(l=>ok(l.id)):ok(lid)};
 G.unlockedLesson=lid=>{C=C||window.IC3;return done(lid)};
 function stop(){if(G._rs){removeEventListener('resize',G._rs);G._rs=null}if(G._ku){removeEventListener('keyup',G._ku);G._ku=null}timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[];if(raf)cancelAnimationFrame(raf);raf=null;if(keyH)removeEventListener('keydown',keyH);keyH=null;stopMusic()}
 G.stop=stop;
