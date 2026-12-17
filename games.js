@@ -71,7 +71,7 @@ const GAMELIST=[
  {id:'chuong-vang',lesson:'b16',name:'Leo tháp chuông vàng',icon:'🔔',color:'linear-gradient(135deg,#ffc93c,#ff9f43)',desc:'Trả lời đúng liên tiếp để leo lên đỉnh tháp và rung chuông vàng!'},
  {id:'vong-quay-17',type:'vong-quay',lesson:'b17',name:'Vòng quay từ khoá',icon:'🎯',color:'linear-gradient(135deg,#8a6cff,#c06cff)',desc:'Quay vòng quay, đoán từ khoá tiếng Anh về tài liệu và bản trình chiếu.'}];
 G.list=GAMELIST.filter(g=>!g.hidden);   // bỏ hidden:true để mở lại game
-const done=lid=>{const p=C.prog();return lid==='all'?C.LESSONS.every(l=>p.lessons[l.id]):!!p.lessons[lid]};
+const done=lid=>{const p=C.prog();const ok=id=>!!(p.lessons[id]&&p.lessons[id].perfect);return lid==='all'?C.LESSONS.every(l=>ok(l.id)):ok(lid)};
 G.anyDone=()=>{C=C||window.IC3;return C.LESSONS.some(l=>done(l.id))};
 G.unlocked=g=>{C=C||window.IC3;return done(g.lesson)};
 G.lessonName=g=>{C=C||window.IC3;const L=C.LESSONS.find(l=>l.id===g.lesson);return L?L.n:''};
@@ -93,11 +93,12 @@ function qPanel(q,colors){return `<div class="gm-q">${C.esc(q.q)}</div><div clas
 const COL=['#3aa0ff','#ff6b8b','#2ecf9a','#ffb020'];
 
 /* mỗi bài một game: mở khoá khi học xong bài */
-const card=g=>{const u=G.unlocked(g);return`<button class="isl" style="background:${g.color};min-height:150px;${u?'':'filter:grayscale(.7);opacity:.75'}" data-g="${g.id}"><span class="big">${u?g.icon:'🔒'}</span><span class="n">${G.lessonName(g)}</span><h3>${g.name}</h3><p>${u?g.desc:'Học xong '+G.lessonName(g)+' và chơi trắc nghiệm để mở khoá game này.'}</p><span class="st" style="font-size:16px">${u?'🏅 Kỷ lục: '+G.best(g.id):'🔒 Chưa mở khoá'}</span></button>`};
+const card=g=>{const u=G.unlocked(g);return`<button class="isl" style="background:${g.color};min-height:150px;${u?'':'filter:grayscale(.7);opacity:.75'}" data-g="${g.id}"><span class="big">${u?g.icon:'🔒'}</span><span class="n">${G.lessonName(g)}</span><h3>${g.name}</h3><p>${u?g.desc:'Làm trắc nghiệm '+G.lessonName(g)+' đúng 100% để mở khoá game này.'}</p><span class="st" style="font-size:16px">${u?'🏅 Kỷ lục: '+G.best(g.id):'🔒 Chưa mở khoá'}</span></button>`};
 G.card=card;
 G.open=function(rest){C=window.IC3;stop();
  const g=G.list.find(x=>x.id===rest);if(!g)return hub();
- if(!G.unlocked(g)){C.app.innerHTML=`<div class="gm-top"><button class="btn ghost" id="gback">← Game mini</button></div><section class="card hero"><div><span class="chip">🔒 ${G.lessonName(g)}</span><h1 style="margin-top:10px">${g.name}</h1><p>Em hãy học xong <b>${G.lessonName(g)}</b> và chơi hết phần trắc nghiệm của bài để mở khoá game này nhé!</p><button class="btn sun" id="tolesson">📖 Học ${G.lessonName(g)}</button></div><div class="gm-hero" style="background:${g.color};filter:grayscale(.6)"><span>🔒</span></div></section>`;$('#gback').onclick=()=>C.go('game');$('#tolesson').onclick=()=>C.go(g.lesson);return}
+ if(!G.unlocked(g)){C.app.innerHTML=`<div class="gm-top"><button class="btn ghost" id="gback">← Game mini</button></div><section class="card hero"><div><span class="chip">🔒 ${G.lessonName(g)}</span><h1 style="margin-top:10px">${g.name}</h1><p>Em hãy học <b>${G.lessonName(g)}</b> rồi làm trắc nghiệm đúng <b>100%</b> để mở khoá game này nhé!</p><button class="btn sun" id="tolesson">📖 Học ${G.lessonName(g)}</button></div><div class="gm-hero" style="background:${g.color};filter:grayscale(.6)"><span>🔒</span></div></section>`;$('#gback').onclick=()=>C.go('game');$('#tolesson').onclick=()=>C.go(g.lesson);return}
+ if(window.IC3_AUTOSTART){window.IC3_AUTOSTART=false;try{ac()}catch(e){}return play(g,g.lesson)}
  C.app.innerHTML=`<div class="gm-top"><button class="btn ghost" id="gback">← Game mini</button></div><section class="card hero"><div><span class="chip">${g.icon} ${G.lessonName(g)}</span><h1 style="margin-top:10px">${g.name}</h1><p>${g.desc}</p><button class="btn sun" id="gstart" style="font-size:24px;min-height:60px">▶ Bắt đầu chơi</button><p>🏅 Kỷ lục của em: <b>${G.best(g.id)}</b></p></div><div class="gm-hero" style="background:${g.color}"><span>${g.icon}</span></div></section>`;
  $('#gback').onclick=()=>C.go('game');$('#gstart').onclick=()=>{try{ac()}catch(e){}play(g,g.lesson)}};
 function hub(){C.app.innerHTML=`<div class="gm-top"><button class="btn ghost" id="gback">← Trang chủ</button></div><section class="sec" style="margin-top:0"><h2>🎮 Game mini: mỗi bài một game</h2><div class="grid">${G.list.map(card).join('')}</div></section>`;

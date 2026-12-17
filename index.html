@@ -586,12 +586,15 @@ function quiz(L){const qs=shuffle(L.quiz).map(q=>({...q,_o:q.o&&q.t==='one'||q.t
   $('#bk').onclick=()=>go(L.id);const box=$('#qb');
   renderQ(q,box,v=>{box.dataset.lock=1;const ok=isRight(q,v);if(ok){right++;combo++;maxc=Math.max(maxc,combo);const add=10+(combo>=3?5:0);score+=add;plus('+'+add);beep('ok')}else{combo=0;beep('bad')}
    showRight(q,box);$('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${owl(ok?'happy':'sad')}<div style="flex:1">${ok?PRAISE[Math.random()*PRAISE.length|0]+(combo>=3?' Chuỗi '+combo+' câu đúng, thưởng thêm 5 💎!':''):'Chưa đúng rồi, em xem đáp án màu xanh nhé!'}</div><button class="btn ${ok?'mint':'sun'}" id="nx">${i<qs.length-1?'Câu tiếp →':'Xem kết quả 🏁'}</button></div>`;$('#nx').focus();$('#nx').onclick=()=>{i++;if(i<qs.length)draw();else end()}},false)};
- const end=()=>{const pct=right/qs.length;const stars=pct>=.9?3:pct>=.7?2:pct>=.4?1:0;const p=prog();const old=p.lessons[L.id]||{};p.lessons[L.id]={best:Math.max(old.best||0,score),stars:Math.max(old.stars||0,stars),last:score,date:new Date().toLocaleString('vi-VN')};saveProg(p);
-  const badges=[];if(stars===3)badges.push('🏅 Nhà thông thái');if(maxc>=5)badges.push('🔥 Chuỗi '+maxc+' câu đúng');if(right===qs.length)badges.push('💯 Không sai câu nào');if(score>(old.best||0)&&old.best!=null)badges.push('🚀 Kỷ lục mới');
-  app.innerHTML=`<section class="card res"><div style="max-width:200px;margin:auto">${owl(stars>=2?'grad':stars?'happy':'sad')}</div><h2>${stars===3?'Tuyệt vời ông mặt trời!':stars===2?'Giỏi lắm!':stars===1?'Cố gắng thêm chút nữa nhé!':'Mình cùng ôn lại bài nhé!'}</h2>
-  <div class="bigst">${starStr(stars)}</div><div class="score">${score} 💎</div><p>Em trả lời đúng <b>${right}/${qs.length}</b> câu.</p><div class="badges">${badges.map(b=>`<span class="badge">${b}</span>`).join('')}</div>
-  <div class="row"><button class="btn ghost" id="rv">📖 Xem lại bài</button><button class="btn sun" id="ag">🔁 Chơi lại</button><button class="btn" id="hm">🏝️ Bài khác</button><button class="btn pink" id="gm">🎮 Chơi game bài này</button></div></section>`;
-  if(stars>=2){beep('win');confetti()}$('#rv').onclick=()=>go(L.id);$('#ag').onclick=()=>quiz(L);$('#hm').onclick=()=>go('');$('#gm').onclick=()=>{const g=window.GAMES&&GAMES.list.find(x=>x.lesson===L.id);go(g?'game-'+g.id:'game')}};draw()}
+ const end=()=>{const pct=right/qs.length;const perfect=right===qs.length;const stars=pct>=.9?3:pct>=.7?2:pct>=.4?1:0;const p=prog();const old=p.lessons[L.id]||{};p.lessons[L.id]={best:Math.max(old.best||0,score),stars:Math.max(old.stars||0,stars),last:score,perfect:!!(old.perfect||perfect),date:new Date().toLocaleString('vi-VN')};saveProg(p);
+  const g=window.GAMES&&GAMES.list.find(x=>x.lesson===L.id);
+  if(perfect){app.innerHTML=`<section class="card res"><div style="max-width:200px;margin:auto">${owl('grad')}</div><h2>💯 Xuất sắc! Em đúng hết ${qs.length}/${qs.length} câu!</h2><div class="bigst">${starStr(3)}</div><div class="score">${score} 💎</div>
+   <p style="font-size:20px;font-weight:800">🎮 Game ${g?g.name:''} đã mở khoá! Vào chơi sau <span id="cdn">4</span> giây…</p><div class="row"><button class="btn pink" id="gm">🎮 Vào chơi ngay</button></div></section>`;
+   beep('win');confetti();const goG=()=>{clearInterval(t);window.IC3_AUTOSTART=true;go(g?'game-'+g.id:'game')};let c=4;const t=setInterval(()=>{c--;const e=$('#cdn');if(!e)return clearInterval(t);e.textContent=c;if(c<=0)goG()},1000);$('#gm').onclick=goG;return}
+  app.innerHTML=`<section class="card res"><div style="max-width:200px;margin:auto">${owl(right/qs.length>=.7?'happy':'sad')}</div><h2>Em đúng ${right}/${qs.length} câu, gần được rồi!</h2>
+  <div class="bigst">${starStr(stars)}</div><div class="score">${score} 💎</div><div class="note" style="text-align:center">🔒 Phải đúng <b>100%</b> (${qs.length}/${qs.length} câu) mới mở được game. Em làm lại trắc nghiệm từ đầu nhé, cố lên! 💪</div>
+  <div class="row"><button class="btn sun" id="ag">🔁 Làm lại trắc nghiệm</button><button class="btn ghost" id="rv">📖 Xem lại bài giảng</button></div></section>`;
+  beep('bad');$('#rv').onclick=()=>go(L.id);$('#ag').onclick=()=>quiz(L)};draw()}
 
 let TIMER=null;
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
