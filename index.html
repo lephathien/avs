@@ -343,7 +343,7 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 </svg>
 
 <script src="more.js?v=7"></script>
-<script src="games.js?v=7"></script>
+<script src="games.js?v=8"></script>
 <script>
 {
 /* ================= DỮ LIỆU ================= */
@@ -573,7 +573,7 @@ function welcome(){app.innerHTML=`<section class="card hero"><div><h1>Chào bạ
 
 /* ================= TRANG CHỦ ================= */
 function home(){const p=prog();const tot=LESSONS.reduce((s,l)=>s+((p.lessons[l.id]||{}).stars||0),0);
- app.innerHTML=`<section class="card hero"><div><h1>Xin chào, ${esc(ST.name.split(' ').pop())}!</h1><p>Học xong mỗi bài, em làm trắc nghiệm để nhận sao ⭐. Làm đúng <b>100%</b> sẽ mở ngay phần <b>Học qua game</b> của bài đó. Phần <b>Thi cuối khoá</b> ở cuối trang nhé!</p>
+ app.innerHTML=`<section class="card hero"><div><h1>Xin chào, ${esc(ST.name.split(' ').pop())}!</h1><p>Học xong mỗi bài, em làm trắc nghiệm để nhận sao ⭐. Làm xong trắc nghiệm sẽ mở ngay phần <b>Học qua game</b> của bài đó. Phần <b>Thi cuối khoá</b> ở cuối trang nhé!</p>
  <div class="hud"><span class="chip">⭐ ${tot} / ${LESSONS.length*3} sao</span></div>
  <div class="row" style="justify-content:flex-start"><button class="btn" id="go1">Học tiếp ➜</button><button class="btn ghost" id="hist">📋 Kết quả của em</button><button class="btn ghost" id="out">Đổi học sinh</button></div></div><div>${owl(tot>=6?'grad':'happy')}</div></section>
  <section class="sec"><h2>🏝️ Các bài học</h2>${TOPICS.map(t=>`<h3 class="topic">${t.name}</h3><div class="grid">${LESSONS.filter(l=>l.o>=t.from&&l.o<=t.to).map(l=>{const r=p.lessons[l.id]||{};return`<button class="isl" style="background:${l.color}" data-go="${l.id}"><span class="big">${l.icon}</span><span class="n">${l.n}</span><h3>${l.title}</h3><p>${l.sub}</p><span class="st">${starStr(r.stars||0)}${r.best!=null?` <small style="font-size:15px">Điểm cao nhất: ${r.best}</small>`:''}</span></button>`}).join('')}</div>`).join('')}</section>
@@ -666,10 +666,10 @@ function quiz(L){const qs=shuffle(L.quiz).map(q=>({...q,_o:q.o&&q.t==='one'||q.t
   if(perfect){app.innerHTML=`<section class="card res"><div style="max-width:200px;margin:auto">${owl('grad')}</div><h2>💯 Xuất sắc! Em đúng hết ${qs.length}/${qs.length} câu!</h2><div class="bigst">${starStr(3)}</div><div class="score">${score} 💎</div>
    <p style="font-size:20px;font-weight:800">🎮 Đã mở khoá ${window.GAMES?GAMES.list.length:''} trò chơi! Mở danh sách game sau <span id="cdn">4</span> giây…</p><div class="row"><button class="btn pink" id="gm">🎮 Chọn game ngay</button></div></section>`;
    beep('win');confetti();const goG=()=>{clearInterval(t);go('game-'+L.id)};let c=4;const t=setInterval(()=>{c--;const e=$('#cdn');if(!e)return clearInterval(t);e.textContent=c;if(c<=0)goG()},1000);$('#gm').onclick=goG;return}
-  app.innerHTML=`<section class="card res"><div style="max-width:200px;margin:auto">${owl(right/qs.length>=.7?'happy':'sad')}</div><h2>Em đúng ${right}/${qs.length} câu, gần được rồi!</h2>
-  <div class="bigst">${starStr(stars)}</div><div class="score">${score} 💎</div><div class="note" style="text-align:center">🔒 Phải đúng <b>100%</b> (${qs.length}/${qs.length} câu) mới mở được game. Em làm lại trắc nghiệm từ đầu nhé, cố lên! 💪</div>
-  <div class="row"><button class="btn sun" id="ag">🔁 Làm lại trắc nghiệm</button><button class="btn ghost" id="rv">📖 Xem lại bài giảng</button></div></section>`;
-  beep('bad');$('#rv').onclick=()=>go(L.id);$('#ag').onclick=()=>quiz(L)};draw()}
+  app.innerHTML=`<section class="card res"><div style="max-width:200px;margin:auto">${owl(right/qs.length>=.7?'happy':'sad')}</div><h2>Em đúng ${right}/${qs.length} câu, giỏi lắm!</h2>
+  <div class="bigst">${starStr(stars)}</div><div class="score">${score} 💎</div><p style="font-size:20px;font-weight:800">🎮 Đã mở khoá phần Học qua game! Mở danh sách game sau <span id="cdn">6</span> giây…</p>
+  <div class="row"><button class="btn pink" id="gm">🎮 Chọn game ngay</button><button class="btn sun" id="ag">🔁 Làm lại trắc nghiệm</button><button class="btn ghost" id="rv">📖 Xem lại bài giảng</button></div></section>`;
+  beep('win');const goG=()=>{clearInterval(t);go('game-'+L.id)};let c=6;const t=setInterval(()=>{c--;const e=$('#cdn');if(!e)return clearInterval(t);e.textContent=c;if(c<=0)goG()},1000);$('#gm').onclick=goG;$('#rv').onclick=()=>{clearInterval(t);go(L.id)};$('#ag').onclick=()=>{clearInterval(t);quiz(L)}};draw()}
 
 let TIMER=null;
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
