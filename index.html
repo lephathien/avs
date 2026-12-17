@@ -323,9 +323,9 @@ const PARTS=[
 const LESSONS=[
 {id:'b14',n:'Bài 14 · Tiết 1',title:'Trình duyệt Web',sub:'Trình duyệt là gì, các trình duyệt phổ biến, các thành phần của trang Web',color:'linear-gradient(135deg,#3aa0ff,#38c8e8)',icon:'🌐',
 slides:[
-{s:10,q:1},{s:11,q:1},{s:12},{s:13},{s:14},
+{s:10,q:1},{s:11,q:1},{s:12,w:12},{s:13},{s:14,w:15},
  {h:'Thử tay: các thành phần của trang Web',html:`<p>Chạm vào từng số màu hồng để xem tên của mỗi phần nhé!</p>${browserMock({num:1,id:'bwparts'})}<div class="parts">${PARTS.map(p=>`<button data-p="${p[0]}"><span>${p[1]}</span>${p[2]}</button>`).join('')}</div><div class="say" id="partsay"></div>`,init:initParts},
- {s:15},{s:16},{s:18}
+ {s:15,w:12},{s:16,w:12},{s:18,w:15}
 ],
 quiz:[
  {t:'one',q:'Các chương trình giúp em truy cập vào các trang Web để tìm kiếm thông tin, học tập, giải trí được gọi là gì?',o:['Trình duyệt Web (Web Browser)','Thanh địa chỉ (Address Bar)','Thẻ (Tab)','Bookmarks'],a:0},
@@ -369,7 +369,7 @@ quiz:[
 ]},
 {id:'b16',n:'Bài 15 · Tiết 3',title:'Lịch sử duyệt Web & Bookmarks',sub:'Xem lại trang đã truy cập, đánh dấu trang yêu thích để mở nhanh',color:'linear-gradient(135deg,#2ecf9a,#25b0a8)',icon:'⭐',
 slides:[
-{s:24,q:1},{s:25,q:1},{s:26},{s:27},{s:28},{s:29},{s:30},{s:31}
+{s:24,q:1},{s:25,q:1},{s:26,w:15},{s:27},{s:28,w:15},{s:29},{s:30,w:12},{s:31,w:15}
 ],
 quiz:[
  {t:'one',q:'Lịch sử duyệt Web (Browsing History) là gì?',o:['Danh sách các trang Web mà em đã truy cập','Danh sách bạn bè của em','Các bài hát em thích','Mật khẩu của em'],a:0},
@@ -389,9 +389,9 @@ quiz:[
 ]},
 {id:'b17',n:'Bài 17',title:'Tài liệu và bản trình chiếu',sub:'Văn bản, hình ảnh, phông chữ, định dạng, tài liệu và bản trình chiếu',color:'linear-gradient(135deg,#8a6cff,#c06cff)',icon:'📄',
 slides:[
-{s:'17-1',q:1},{s:'17-2',q:1},{s:'17-3'},{s:'17-4'},{s:'17-5'},
+{s:'17-1',q:1},{s:'17-2',q:1},{s:'17-3',w:12},{s:'17-4'},{s:'17-5',w:15},
  {h:'Thử tay: định dạng chữ',html:`<p>Bấm các nút để đổi <b>phông chữ</b>, <b>kiểu chữ</b>, <b>cỡ chữ</b> và <b>màu</b> nhé!</p><div class="fmt-bar"><button data-f="font">🔤 Đổi phông chữ</button><button data-f="b"><b>B</b> Đậm</button><button data-f="i"><i>I</i> Nghiêng</button><button data-f="u"><u>U</u> Gạch chân</button><button data-f="up">A+ Cỡ to</button><button data-f="down">A− Cỡ nhỏ</button><button data-f="color">🎨 Màu chữ</button></div><div class="fmt-box"><span id="fmtx">Em yêu tin học!</span></div><div class="say" id="fmtsay">Phông chữ: Times New Roman · Cỡ: 32</div>`,init:initFmt},
- {s:'17-6'},{s:'17-7'},{s:'17-8'}
+ {s:'17-6',w:15},{s:'17-7',w:15},{s:'17-8',w:15}
 ],
 quiz:[
  {t:'one',q:'Em hãy cho biết, đây là loại tập tin gì?',img:'doc-file',o:['Một bài trình chiếu (A Slide Presentation)','Một tài liệu (A Document)','Một trang tính (A Spreadsheet)','Một trang Web (A Web page)'],a:1},
@@ -516,7 +516,7 @@ function lesson(L){let i=0,lockT=null,locked=false;const WAIT=10;const seen=new 
  app.innerHTML=`<div class="lesson-h"><button class="btn ghost" id="bk">← Trang chủ</button><span class="chip">${L.icon} ${L.n}</span><h2 style="flex:1 1 240px">${L.title}</h2></div>${say?`<div class="tutor"><div class="tutor-owl">${owl(i%3===2?'grad':'happy')}</div><button class="bubble" id="bub" aria-label="Lời cú Bông"><b>Cú Bông</b><span id="say"></span><i class="caret"></i></button></div>`:''}${body}
  <div class="nav"><button class="btn ghost" id="pv" ${i?'':'disabled'}>← Trước</button><div class="dots">${L.slides.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn ${i<L.slides.length-1?'':'sun'}" id="nx"></button></div>`;
  const nx=$('#nx');typeSay(say);
- if(seen.has(i)){locked=false;nx.textContent=nxLabel()}else{locked=true;let left=s.q?5:WAIT;nx.disabled=true;nx.textContent=`⏳ Đọc bài ${left}s`;
+ if(seen.has(i)){locked=false;nx.textContent=nxLabel()}else{locked=true;let left=s.q?5:(s.w||WAIT);nx.disabled=true;nx.textContent=`⏳ Đọc bài ${left}s`;
   lockT=setInterval(()=>{left--;const b=$('#nx');if(!b){clearInterval(lockT);return}if(left>0){b.textContent=`⏳ Đọc bài ${left}s`}else{clearInterval(lockT);locked=false;seen.add(i);b.disabled=false;b.textContent=nxLabel();beep('tap')}},1000)}
  $('#bk').onclick=()=>{clearInterval(lockT);go('')};$('#pv').onclick=()=>{if(i){i--;beep('tap');draw()}};
  nx.onclick=()=>{if(locked)return;beep('tap');if(i<L.slides.length-1){i++;draw()}else{clearInterval(lockT);go(L.id+'-quiz')}};if(s.init)s.init();
