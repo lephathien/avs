@@ -292,6 +292,29 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 #offl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:#fff;border-radius:16px;padding:10px 16px 14px;box-shadow:0 6px 24px #0003;font-weight:800;font-size:15px;max-width:92vw;text-align:center;overflow:hidden}
 #offl i{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,#3aa0ff,#2ecf9a);transition:width .3s}
 #offl.ok{background:#e9fff4}
+
+.ar-prog{position:relative;height:12px;border-radius:99px;background:#e4e8f5;margin:6px 26px 0 0}
+.ar-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb020,#ff6b8b);width:0}
+.ar-prog span{position:absolute;right:-26px;top:-8px;font-size:20px}
+.cp{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#1d2a4dcc;border-radius:20px;padding:10px}
+.cp-in{background:#fff;border-radius:20px;padding:14px;width:min(100%,520px);max-height:100%;overflow:auto;animation:pop .35s}
+.cp-h{font:800 20px "Baloo 2";color:#ff6b2b;text-align:center}
+.cp-q{font-weight:800;font-size:clamp(17px,4.4vw,21px);margin:6px 0 10px;text-align:center}
+.cp-o{display:grid;gap:8px}
+.cp-o button{display:flex;gap:10px;align-items:center;border:3px solid var(--oc);background:#fff;border-radius:14px;padding:10px 12px;font:700 clamp(15px,4vw,18px) Nunito,sans-serif;text-align:left;cursor:pointer}
+.cp-o button b{background:var(--oc);color:#fff;border-radius:10px;min-width:32px;height:32px;display:grid;place-items:center;font-family:"Baloo 2"}
+.cp-o button.ok{background:#d9fbe9;border-color:#2ecf9a}.cp-o button.bad{background:#ffe0e6;border-color:#ff6b8b}.cp-o button.dim{opacity:.45}
+.cp-r{margin-top:10px;text-align:center;font-weight:800;color:#d6336c}.cp-r.ok{color:#1f9d6b}
+.ar-fx{position:absolute;transform:translate(-50%,0);font:800 24px "Baloo 2";text-shadow:0 2px 0 #1d2a4d,0 0 6px #0006;pointer-events:none;animation:arfx .9s ease-out forwards;z-index:4}
+@keyframes arfx{to{transform:translate(-50%,-50px);opacity:0}}
+.ar-sky{touch-action:manipulation}
+.ab{position:absolute;width:clamp(56px,13vw,84px);aspect-ratio:.82;border:0;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff9 0 10%,transparent 24%),var(--bc);box-shadow:inset -8px -10px 0 #0002;display:grid;place-items:center;font-size:28px;padding:0;cursor:pointer;transition:transform .2s,opacity .2s}
+.ab::after{content:"";position:absolute;bottom:-36px;left:50%;width:2px;height:36px;background:#fff8}
+.ab.gone{transform:scale(1.6);opacity:0;pointer-events:none}
+.af{position:absolute;border:0;background:none;font-size:clamp(38px,9vw,54px);padding:0;cursor:pointer;line-height:1;z-index:2}
+.ar-mole .mole .mf{font-size:clamp(40px,10vw,64px)}
+.gsub{margin:-4px 4px 12px;font-weight:800;color:#5a3ea8;font-size:18px}
+.row>#gshop{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -550,11 +573,11 @@ function welcome(){app.innerHTML=`<section class="card hero"><div><h1>Chào bạ
 
 /* ================= TRANG CHỦ ================= */
 function home(){const p=prog();const tot=LESSONS.reduce((s,l)=>s+((p.lessons[l.id]||{}).stars||0),0);
- app.innerHTML=`<section class="card hero"><div><h1>Xin chào, ${esc(ST.name.split(' ').pop())}!</h1><p>Học xong mỗi bài, em chơi trò chơi trắc nghiệm để nhận sao ⭐. Học xong mỗi bài sẽ mở khoá một <b>Game mini</b>, và phần <b>Thi cuối khoá</b> ở cuối trang nhé!</p>
+ app.innerHTML=`<section class="card hero"><div><h1>Xin chào, ${esc(ST.name.split(' ').pop())}!</h1><p>Học xong mỗi bài, em chơi trò chơi trắc nghiệm để nhận sao ⭐. Học xong mỗi bài sẽ mở khoá một <b>Học qua game</b>, và phần <b>Thi cuối khoá</b> ở cuối trang nhé!</p>
  <div class="hud"><span class="chip">⭐ ${tot} / ${LESSONS.length*3} sao</span></div>
  <div class="row" style="justify-content:flex-start"><button class="btn" id="go1">Học tiếp ➜</button><button class="btn ghost" id="hist">📋 Kết quả của em</button><button class="btn ghost" id="out">Đổi học sinh</button></div></div><div>${owl(tot>=6?'grad':'happy')}</div></section>
  <section class="sec"><h2>🏝️ Các bài học</h2>${TOPICS.map(t=>`<h3 class="topic">${t.name}</h3><div class="grid">${LESSONS.filter(l=>l.o>=t.from&&l.o<=t.to).map(l=>{const r=p.lessons[l.id]||{};return`<button class="isl" style="background:${l.color}" data-go="${l.id}"><span class="big">${l.icon}</span><span class="n">${l.n}</span><h3>${l.title}</h3><p>${l.sub}</p><span class="st">${starStr(r.stars||0)}${r.best!=null?` <small style="font-size:15px">Điểm cao nhất: ${r.best}</small>`:''}</span></button>`}).join('')}</div>`).join('')}</section>
- <section class="sec"><h2>🎮 Game mini vừa học vừa chơi</h2>${window.GAMES?`<div class="row" style="justify-content:flex-start">${GAMES.shopBtn()}</div>`+TOPICS.map(t=>`<h3 class="topic">${t.name}</h3><div class="grid">${GAMES.cards(l=>l.o>=t.from&&l.o<=t.to)}</div>`).join(''):''}</section>
+ <section class="sec"><h2>🎮 Học qua game</h2><p class="gsub">Chúng ta ôn tập qua các game nhỏ vui nhộn 🎉</p>${window.GAMES?`<div class="row" style="justify-content:flex-start">${GAMES.shopBtn()}</div>`+TOPICS.map(t=>`<h3 class="topic">${t.name}</h3><div class="grid">${GAMES.cards(l=>l.o>=t.from&&l.o<=t.to)}</div>`).join(''):''}</section>
  <section class="sec"><h2>🏆 Thi cuối khoá</h2><div class="card"><p style="margin-top:0">Em bấm <b>Mở bài thi</b>, trang thi sẽ hỏi mật khẩu. Em nhập đúng <b>mật khẩu</b> ghi bên cạnh rồi bấm <b>OK</b> nhé!</p><div class="grid">${EXAMS.map(e=>`<div class="isl exam" style="min-height:0"><span class="big">⏱️</span><span class="n">${e.topic}</span><h3>${e.title}</h3><p>Mật khẩu:</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="bx" style="font-size:30px;background:#fff;color:#4b3bb8;border-radius:14px;padding:2px 14px;letter-spacing:2px">${e.pw}</span><button class="chip" data-cp="${e.pw}" style="color:var(--ink)">📋 Sao chép</button></div><a class="btn sun" style="margin-top:12px;text-decoration:none" href="${e.url}" target="_blank" rel="noopener">Mở bài thi ➜</a></div>`).join('')}</div></div></section>`;
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{beep('tap');go(b.dataset.go)});app.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>{beep('tap');go('game-'+b.dataset.gl)});const gs=$('#gshop');if(gs)gs.onclick=()=>go('game-shop');
  app.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.cp).then(()=>{b.textContent='✔ Đã chép'}).catch(()=>{b.textContent='Hãy tự gõ nhé'})});
