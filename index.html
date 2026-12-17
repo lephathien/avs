@@ -342,8 +342,8 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
  </defs>
 </svg>
 
-<script src="more.js"></script>
-<script src="games.js"></script>
+<script src="more.js?v=7"></script>
+<script src="games.js?v=7"></script>
 <script>
 {
 /* ================= DỮ LIỆU ================= */
@@ -662,7 +662,7 @@ function quiz(L){const qs=shuffle(L.quiz).map(q=>({...q,_o:q.o&&q.t==='one'||q.t
   $('#bk').onclick=()=>go(L.id);const box=$('#qb');
   renderQ(q,box,v=>{box.dataset.lock=1;const ok=isRight(q,v);if(ok){right++;combo++;maxc=Math.max(maxc,combo);const add=10+(combo>=3?5:0);score+=add;plus('+'+add);beep('ok')}else{combo=0;beep('bad')}
    showRight(q,box);$('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}">${owl(ok?'happy':'sad')}<div style="flex:1">${ok?PRAISE[Math.random()*PRAISE.length|0]+(combo>=3?' Chuỗi '+combo+' câu đúng, thưởng thêm 5 💎!':''):'Chưa đúng rồi, em xem đáp án màu xanh nhé!'}</div><button class="btn ${ok?'mint':'sun'}" id="nx">${i<qs.length-1?'Câu tiếp →':'Xem kết quả 🏁'}</button></div>`;$('#nx').focus();$('#nx').onclick=()=>{i++;if(i<qs.length)draw();else end()}},false)};
- const end=()=>{const pct=right/qs.length;const perfect=right===qs.length;const stars=pct>=.9?3:pct>=.7?2:pct>=.4?1:0;const p=prog();const old=p.lessons[L.id]||{};p.lessons[L.id]={best:Math.max(old.best||0,score),stars:Math.max(old.stars||0,stars),last:score,perfect:!!(old.perfect||perfect),date:new Date().toLocaleString('vi-VN')};saveProg(p);
+ const end=()=>{const pct=right/qs.length;const perfect=right===qs.length;const stars=pct>=.9?3:pct>=.7?2:pct>=.4?1:0;const p=prog();const old=p.lessons[L.id]||{};p.lessons[L.id]={best:Math.max(old.best||0,score),stars:Math.max(old.stars||0,stars),last:score,perfect,ever:!!(old.ever||old.perfect||perfect),date:new Date().toLocaleString('vi-VN')};saveProg(p);
   if(perfect){app.innerHTML=`<section class="card res"><div style="max-width:200px;margin:auto">${owl('grad')}</div><h2>💯 Xuất sắc! Em đúng hết ${qs.length}/${qs.length} câu!</h2><div class="bigst">${starStr(3)}</div><div class="score">${score} 💎</div>
    <p style="font-size:20px;font-weight:800">🎮 Đã mở khoá ${window.GAMES?GAMES.list.length:''} trò chơi! Mở danh sách game sau <span id="cdn">4</span> giây…</p><div class="row"><button class="btn pink" id="gm">🎮 Chọn game ngay</button></div></section>`;
    beep('win');confetti();const goG=()=>{clearInterval(t);go('game-'+L.id)};let c=4;const t=setInterval(()=>{c--;const e=$('#cdn');if(!e)return clearInterval(t);e.textContent=c;if(c<=0)goG()},1000);$('#gm').onclick=goG;return}
@@ -688,9 +688,9 @@ route();
 (function(){if(!('serviceWorker' in navigator)||!('caches' in window))return;
  const box=document.createElement('div');box.id='offl';box.hidden=true;document.body.appendChild(box);
  const show=(h,ok)=>{box.innerHTML=h;box.hidden=false;box.classList.toggle('ok',!!ok)};
- navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(async()=>{
   const list=await fetch('assets.js',{cache:'no-store'}).then(r=>r.text()).then(t=>JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1))).catch(()=>null);if(!list)return;
-  const c=await caches.open('ic3nhi-v1');let have=0;const miss=[];
+  const c=await caches.open('ic3nhi-v2');let have=0;const miss=[];
   for(const u of list){(await c.match(u))?have++:miss.push(u)}
   if(!miss.length){if(localStorage.getItem('ic3nhi_off')!=='1'){localStorage.setItem('ic3nhi_off','1');show('✅ Đã tải hết bài học về máy! Tắt mạng em vẫn học và chơi được nhé.',true);setTimeout(()=>box.hidden=true,6000)}return}
   let done=have;const tot=list.length;const upd=()=>show(`📥 Đang tải bài học về máy… <b>${Math.round(done/tot*100)}%</b><i style="width:${done/tot*100}%"></i>`);upd();

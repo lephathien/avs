@@ -406,8 +406,8 @@ const BADGES=[
  {id:'memo',icon:'🧠',name:'Trí nhớ siêu đỉnh',d:'Lật hết thẻ trong Lật thẻ trí nhớ',ok:s=>s.flags.memo},
  {id:'art',icon:'🎨',name:'Hoạ sĩ nhí',d:'Hoàn thành tranh tô màu hoặc vẽ tranh',ok:s=>s.flags.art},
  {id:'skin',icon:'👕',name:'Thời trang',d:'Mua 1 trang phục trong cửa hàng',ok:s=>s.own.length>=1},
- {id:'quiz3',icon:'💯',name:'Học giỏi',d:'Đúng 100% trắc nghiệm 3 bài',ok:(s,p)=>Object.values(p.lessons||{}).filter(r=>r.perfect).length>=3},
- {id:'quiz10',icon:'🌟',name:'Siêu sao',d:'Đúng 100% trắc nghiệm 10 bài',ok:(s,p)=>Object.values(p.lessons||{}).filter(r=>r.perfect).length>=10}];
+ {id:'quiz3',icon:'💯',name:'Học giỏi',d:'Đúng 100% trắc nghiệm 3 bài',ok:(s,p)=>Object.values(p.lessons||{}).filter(r=>r.ever||r.perfect).length>=3},
+ {id:'quiz10',icon:'🌟',name:'Siêu sao',d:'Đúng 100% trắc nghiệm 10 bài',ok:(s,p)=>Object.values(p.lessons||{}).filter(r=>r.ever||r.perfect).length>=10}];
 const gotBadges=p=>BADGES.filter(b=>b.ok(p.shop,p)).map(b=>b.id);
 // cộng xu sau mỗi game, trả về số xu và huy hiệu mới
 function reward(score,flag){const p=shop();const before=gotBadges(p);const coins=Math.max(1,Math.round(score/10));p.shop.coins+=coins;p.shop.earned+=coins;p.shop.plays++;if(flag)p.shop.flags[flag]=true;C.saveProg(p);const nb=BADGES.filter(b=>!before.includes(b.id)&&b.ok(p.shop,p));return{coins,nb,total:p.shop.coins}}
