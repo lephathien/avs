@@ -315,6 +315,8 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .ar-mole .mole .mf{font-size:clamp(40px,10vw,64px)}
 .gsub{margin:-4px 4px 12px;font-weight:800;color:#5a3ea8;font-size:18px}
 .row>#gshop{margin-bottom:6px}
+.isl-g{display:inline-block;align-self:flex-start;width:auto;margin:8px 0 2px;background:#fff;color:#d6336c;border-radius:999px;padding:5px 14px;font:800 15px "Baloo 2";box-shadow:0 3px 0 #0002;cursor:pointer;position:relative;z-index:2}
+.isl-g:hover{transform:scale(1.05)}
 </style>
 </head>
 <body>
@@ -343,7 +345,7 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 </svg>
 
 <script src="more.js?v=7"></script>
-<script src="games.js?v=8"></script>
+<script src="games.js?v=9"></script>
 <script>
 {
 /* ================= DỮ LIỆU ================= */
@@ -520,6 +522,7 @@ b17:['Bài 17 tới rồi! Hôm nay Bông dạy em về Tài liệu và Bản tr
  'Nhìn nè: file Word, Excel, PowerPoint, ảnh, nhạc, video, PDF… đều là tập tin hết đó! 📁',
  'Bản trình chiếu gồm nhiều trang chiếu (Slide), dùng để thuyết trình, kể chuyện, báo cáo kết quả!',
  'Tạo bản trình chiếu bằng PowerPoint, WPS, Google Slides… Bên trái là các Slide, ở giữa là nội dung, dưới cùng là vùng ghi chú!']};
+const gameOpen=id=>!!(window.GAMES&&GAMES.unlockedLesson(id));
 const TOPICS=[{name:'💻 Chủ đề 1: Máy tính, thiết bị và an toàn',from:1,to:12},{name:'🌐 Chủ đề 2: Thông tin trực tuyến',from:13,to:16},{name:'📄 Chủ đề 3: Tài liệu, Word và PowerPoint',from:17,to:27}];
 /* Ghép thêm các bài từ giáo án (more.js) và xếp theo số bài */
 {const O={b14:14,b15:15,b16:16,b17:17};LESSONS.forEach(l=>{if(l.o==null)l.o=O[l.id]||99});if(window.MORE_LESSONS){LESSONS.push(...MORE_LESSONS);Object.assign(SAY,MORE_SAY)}LESSONS.sort((a,b)=>a.o-b.o)}
@@ -576,10 +579,10 @@ function home(){const p=prog();const tot=LESSONS.reduce((s,l)=>s+((p.lessons[l.i
  app.innerHTML=`<section class="card hero"><div><h1>Xin chào, ${esc(ST.name.split(' ').pop())}!</h1><p>Học xong mỗi bài, em làm trắc nghiệm để nhận sao ⭐. Làm xong trắc nghiệm sẽ mở ngay phần <b>Học qua game</b> của bài đó. Phần <b>Thi cuối khoá</b> ở cuối trang nhé!</p>
  <div class="hud"><span class="chip">⭐ ${tot} / ${LESSONS.length*3} sao</span></div>
  <div class="row" style="justify-content:flex-start"><button class="btn" id="go1">Học tiếp ➜</button><button class="btn ghost" id="hist">📋 Kết quả của em</button><button class="btn ghost" id="out">Đổi học sinh</button></div></div><div>${owl(tot>=6?'grad':'happy')}</div></section>
- <section class="sec"><h2>🏝️ Các bài học</h2>${TOPICS.map(t=>`<h3 class="topic">${t.name}</h3><div class="grid">${LESSONS.filter(l=>l.o>=t.from&&l.o<=t.to).map(l=>{const r=p.lessons[l.id]||{};return`<button class="isl" style="background:${l.color}" data-go="${l.id}"><span class="big">${l.icon}</span><span class="n">${l.n}</span><h3>${l.title}</h3><p>${l.sub}</p><span class="st">${starStr(r.stars||0)}${r.best!=null?` <small style="font-size:15px">Điểm cao nhất: ${r.best}</small>`:''}</span></button>`}).join('')}</div>`).join('')}</section>
+ <section class="sec"><h2>🏝️ Các bài học</h2>${TOPICS.map(t=>`<h3 class="topic">${t.name}</h3><div class="grid">${LESSONS.filter(l=>l.o>=t.from&&l.o<=t.to).map(l=>{const r=p.lessons[l.id]||{};return`<button class="isl" style="background:${l.color}" data-go="${l.id}"><span class="big">${l.icon}</span><span class="n">${l.n}</span><h3>${l.title}</h3><p>${l.sub}</p>${gameOpen(l.id)?`<span class="isl-g" role="button" tabindex="0" data-gl="${l.id}">🎮 Học qua game</span>`:''}<span class="st">${starStr(r.stars||0)}${r.best!=null?` <small style="font-size:15px">Điểm cao nhất: ${r.best}</small>`:''}</span></button>`}).join('')}</div>`).join('')}</section>
  
  <section class="sec"><h2>🏆 Thi cuối khoá</h2><div class="card"><p style="margin-top:0">Em bấm <b>Mở bài thi</b>, trang thi sẽ hỏi mật khẩu. Em nhập đúng <b>mật khẩu</b> ghi bên cạnh rồi bấm <b>OK</b> nhé!</p><div class="grid">${EXAMS.map(e=>`<div class="isl exam" style="min-height:0"><span class="big">⏱️</span><span class="n">${e.topic}</span><h3>${e.title}</h3><p>Mật khẩu:</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="bx" style="font-size:30px;background:#fff;color:#4b3bb8;border-radius:14px;padding:2px 14px;letter-spacing:2px">${e.pw}</span><button class="chip" data-cp="${e.pw}" style="color:var(--ink)">📋 Sao chép</button></div><a class="btn sun" style="margin-top:12px;text-decoration:none" href="${e.url}" target="_blank" rel="noopener">Mở bài thi ➜</a></div>`).join('')}</div></div></section>`;
- app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{beep('tap');go(b.dataset.go)});app.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>{beep('tap');go('game-'+b.dataset.gl)});const gs=$('#gshop');if(gs)gs.onclick=()=>go('game-shop');
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{beep('tap');go(b.dataset.go)});app.querySelectorAll('[data-gl]').forEach(b=>{b.onclick=e=>{e.stopPropagation();beep('tap');go('game-'+b.dataset.gl)};b.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();e.preventDefault();go('game-'+b.dataset.gl)}}});const gs=$('#gshop');if(gs)gs.onclick=()=>go('game-shop');
  app.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.cp).then(()=>{b.textContent='✔ Đã chép'}).catch(()=>{b.textContent='Hãy tự gõ nhé'})});
  $('#go1').onclick=()=>{const n=LESSONS.find(l=>!(p.lessons[l.id]||{}).stars)||LESSONS[0];go(n.id)};
  $('#hist').onclick=()=>go('ket-qua');
@@ -591,12 +594,12 @@ function lesson(L){let i=0,lockT=null,locked=false;const WAIT=10;const seen=new 
  const draw=()=>{const s=L.slides[i];clearInterval(lockT);
  const body=s.s?`<section class="sl"><img src="slides/s${s.s}.webp" alt="Slide bài giảng ${i+1}"></section>`:`<section class="sl avs"><h3 class="avh">${s.h}</h3><div class="in">${s.html}</div></section>`;
  const say=(SAY[L.id]||[])[i]||'';
- app.innerHTML=`<div class="lesson-h"><button class="btn ghost" id="bk">← Trang chủ</button><span class="chip">${L.icon} ${L.n}</span><h2 style="flex:1 1 240px">${L.title}</h2></div>${say?`<div class="tutor"><div class="tutor-owl">${owl(i%3===2?'grad':'happy')}</div><button class="bubble" id="bub" aria-label="Lời cú Bông"><b>Cú Bông</b><span id="say"></span><i class="caret"></i></button></div>`:''}${body}
+ app.innerHTML=`<div class="lesson-h"><button class="btn ghost" id="bk">← Trang chủ</button><span class="chip">${L.icon} ${L.n}</span><h2 style="flex:1 1 240px">${L.title}</h2>${gameOpen(L.id)?'<button class="btn pink" id="tog">🎮 Học qua game</button>':''}</div>${say?`<div class="tutor"><div class="tutor-owl">${owl(i%3===2?'grad':'happy')}</div><button class="bubble" id="bub" aria-label="Lời cú Bông"><b>Cú Bông</b><span id="say"></span><i class="caret"></i></button></div>`:''}${body}
  <div class="nav"><button class="btn ghost" id="pv" ${i?'':'disabled'}>← Trước</button><div class="dots">${L.slides.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><button class="btn ${i<L.slides.length-1?'':'sun'}" id="nx"></button></div>`;
  const nx=$('#nx');typeSay(say);
  if(seen.has(i)){locked=false;nx.textContent=nxLabel()}else{locked=true;let left=s.q?5:(s.w||WAIT);nx.disabled=true;nx.textContent=`⏳ Đọc bài ${left}s`;
   lockT=setInterval(()=>{left--;const b=$('#nx');if(!b){clearInterval(lockT);return}if(left>0){b.textContent=`⏳ Đọc bài ${left}s`}else{clearInterval(lockT);locked=false;seen.add(i);b.disabled=false;b.textContent=nxLabel();beep('tap')}},1000)}
- $('#bk').onclick=()=>{clearInterval(lockT);go('')};$('#pv').onclick=()=>{if(i){i--;beep('tap');draw()}};
+ $('#bk').onclick=()=>{clearInterval(lockT);go('')};if($('#tog'))$('#tog').onclick=()=>{clearInterval(lockT);go('game-'+L.id)};$('#pv').onclick=()=>{if(i){i--;beep('tap');draw()}};
  nx.onclick=()=>{if(locked)return;beep('tap');if(i<L.slides.length-1){i++;draw()}else{clearInterval(lockT);go(L.id+'-quiz')}};if(s.init)s.init();
  const n=L.slides[i+1];if(n&&n.s){const im=new Image();im.src=`slides/s${n.s}.webp`}};
  draw();document.onkeydown=e=>{if(location.hash.slice(1)!==L.id)return;if(e.key==='ArrowRight'&&!locked&&i<L.slides.length-1){i++;draw()}if(e.key==='ArrowLeft'&&i){i--;draw()}}}
