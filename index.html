@@ -262,6 +262,32 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .hist{width:100%;border-collapse:collapse;font-size:15px}.hist td,.hist th{padding:8px;border-bottom:1px solid var(--line);text-align:left}.hist td.r{text-align:right;white-space:nowrap}
 @media(max-width:700px){.hero,.slide .two{grid-template-columns:1fr}.owl{max-width:200px}.match{grid-template-columns:1fr 1fr;gap:8px}.mi{font-size:13px;padding:6px 8px}.bw .tab{flex-basis:80px}}
 @media(max-width:480px){.nav .dots{display:none}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.topic{margin:18px 4px 10px;font-size:20px;color:#5a3ea8}
+
+.coin{background:#fff3c4}
+.gm-coin{font-weight:800;color:#b07800;font-size:18px}
+.gm-badge{display:inline-block;margin:4px;padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#ffe066,#ffb020);font-weight:800;animation:pop .5s}
+.shop-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sk{border:3px solid #e4e8f5;background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font:inherit}
+.sk.eq{border-color:#2ecf9a;background:#effff8}.sk small{color:var(--mute);font-weight:700}
+.sk .sw{width:64px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:24px;box-shadow:inset 0 -6px 0 #0002}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bd{border-radius:18px;padding:12px;text-align:center;background:#f1f3f9;opacity:.65;display:flex;flex-direction:column;gap:2px}
+.bd.on{background:linear-gradient(135deg,#fff3c4,#ffe0ef);opacity:1}.bd span{font-size:36px}.bd small{color:var(--mute);font-weight:700}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:620px;margin:10px auto}
+.mc{aspect-ratio:1/1;border:0;border-radius:16px;cursor:pointer;position:relative;font:inherit;background:linear-gradient(135deg,#8a6cff,#3aa0ff);color:#fff;transition:transform .3s;box-shadow:0 5px 0 #0002}
+.mc .face{display:none;font-weight:800;font-size:clamp(12px,3.2vw,18px);padding:4px;line-height:1.15;word-break:break-word}.mc .face.en{color:#5a3ea8}
+.mc .back{font-size:32px}
+.mc.up{background:#fff;color:#1d2a4d;transform:rotateY(0) scale(1.03)}.mc.up .face{display:block}.mc.up .back{display:none}
+.mc{display:grid;place-items:center}.mc.got{background:#d9fbe9;box-shadow:0 0 0 3px #2ecf9a}
+.art-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media(max-width:760px){.art-wrap{grid-template-columns:1fr}}
+.cbook{width:100%;background:#fff;border-radius:16px;box-shadow:0 4px 0 #0001;cursor:pointer}
+.cbook [data-r]:hover{opacity:.85}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pc{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d6dbea;cursor:pointer;font-size:16px;display:grid;place-items:center;padding:0;background:#fff}
+.pc.sel{box-shadow:0 0 0 4px #1d2a4d;transform:scale(1.1)}.pc:disabled{cursor:not-allowed}
+.pc.tl{border-radius:12px;font-size:22px}.pc.tl i{display:block;background:#1d2a4d;border-radius:50%}
 </style>
 </head>
 <body>
@@ -289,6 +315,7 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
  </defs>
 </svg>
 
+<script src="more.js"></script>
 <script src="games.js"></script>
 <script>
 {
@@ -466,11 +493,15 @@ b17:['Bài 17 tới rồi! Hôm nay Bông dạy em về Tài liệu và Bản tr
  'Nhìn nè: file Word, Excel, PowerPoint, ảnh, nhạc, video, PDF… đều là tập tin hết đó! 📁',
  'Bản trình chiếu gồm nhiều trang chiếu (Slide), dùng để thuyết trình, kể chuyện, báo cáo kết quả!',
  'Tạo bản trình chiếu bằng PowerPoint, WPS, Google Slides… Bên trái là các Slide, ở giữa là nội dung, dưới cùng là vùng ghi chú!']};
+const TOPICS=[{name:'💻 Chủ đề 1: Máy tính, thiết bị và an toàn',from:1,to:12},{name:'🌐 Chủ đề 2: Thông tin trực tuyến',from:13,to:16},{name:'📄 Chủ đề 3: Tài liệu, Word và PowerPoint',from:17,to:27}];
+/* Ghép thêm các bài từ giáo án (more.js) và xếp theo số bài */
+{const O={b14:14,b15:15,b16:16,b17:17};LESSONS.forEach(l=>{if(l.o==null)l.o=O[l.id]||99});if(window.MORE_LESSONS){LESSONS.push(...MORE_LESSONS);Object.assign(SAY,MORE_SAY)}LESSONS.sort((a,b)=>a.o-b.o)}
 /* Bài thi cuối khoá: học sinh tự mở link IIG và nhập mật khẩu */
 const EXAMS=[
  {id:'t1',title:'Test 1',topic:'Chủ đề 1',url:'https://ic3review.iigvietnam.edu.vn/newdata/GS6SparkL1/GS6SparkL1-CD1-T1%20%28Published%29/index.html',pw:'25103011'},
  {id:'t2',title:'Test 2',topic:'Chủ đề 1',url:'https://ic3review.iigvietnam.edu.vn/newdata/GS6SparkL1/GS6SparkL1-CD1-T2%20(Published)/index.html',pw:'25103010'},
- {id:'t3',title:'Test 3',topic:'Chủ đề 3',url:'https://ic3review.iigvietnam.edu.vn/newdata/GS6SparkL1/GS6SparkL1-CD3-T1%20(Published)/index.html',pw:'25103008'}];
+ {id:'t3',title:'Test 3',topic:'Chủ đề 3',url:'https://ic3review.iigvietnam.edu.vn/newdata/GS6SparkL1/GS6SparkL1-CD3-T1%20(Published)/index.html',pw:'25103008'},
+ {id:'t4',title:'Test 4',topic:'Chủ đề 3',url:'https://ic3review.iigvietnam.edu.vn/newdata/GS6SparkL1/GS6SparkL1-CD3-T2%20(Published)/index.html',pw:'25103007'}];
 
 /* ================= LƯU TRỮ ================= */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -518,10 +549,10 @@ function home(){const p=prog();const tot=LESSONS.reduce((s,l)=>s+((p.lessons[l.i
  app.innerHTML=`<section class="card hero"><div><h1>Xin chào, ${esc(ST.name.split(' ').pop())}!</h1><p>Học xong mỗi bài, em chơi trò chơi trắc nghiệm để nhận sao ⭐. Học xong mỗi bài sẽ mở khoá một <b>Game mini</b>, và phần <b>Thi cuối khoá</b> ở cuối trang nhé!</p>
  <div class="hud"><span class="chip">⭐ ${tot} / ${LESSONS.length*3} sao</span></div>
  <div class="row" style="justify-content:flex-start"><button class="btn" id="go1">Học tiếp ➜</button><button class="btn ghost" id="hist">📋 Kết quả của em</button><button class="btn ghost" id="out">Đổi học sinh</button></div></div><div>${owl(tot>=6?'grad':'happy')}</div></section>
- <section class="sec"><h2>🏝️ Các bài học</h2><div class="grid">${LESSONS.map(l=>{const r=p.lessons[l.id]||{};return`<button class="isl" style="background:${l.color}" data-go="${l.id}"><span class="big">${l.icon}</span><span class="n">${l.n}</span><h3>${l.title}</h3><p>${l.sub}</p><span class="st">${starStr(r.stars||0)}${r.best!=null?` <small style="font-size:15px">Điểm cao nhất: ${r.best}</small>`:''}</span></button>`}).join('')}</div></section>
- <section class="sec"><h2>🎮 Game mini vừa học vừa chơi</h2><div class="grid">${window.GAMES?GAMES.cards():''}</div></section>
+ <section class="sec"><h2>🏝️ Các bài học</h2>${TOPICS.map(t=>`<h3 class="topic">${t.name}</h3><div class="grid">${LESSONS.filter(l=>l.o>=t.from&&l.o<=t.to).map(l=>{const r=p.lessons[l.id]||{};return`<button class="isl" style="background:${l.color}" data-go="${l.id}"><span class="big">${l.icon}</span><span class="n">${l.n}</span><h3>${l.title}</h3><p>${l.sub}</p><span class="st">${starStr(r.stars||0)}${r.best!=null?` <small style="font-size:15px">Điểm cao nhất: ${r.best}</small>`:''}</span></button>`}).join('')}</div>`).join('')}</section>
+ <section class="sec"><h2>🎮 Game mini vừa học vừa chơi</h2>${window.GAMES?`<div class="row" style="justify-content:flex-start">${GAMES.shopBtn()}</div>`+TOPICS.map(t=>`<h3 class="topic">${t.name}</h3><div class="grid">${GAMES.cards(l=>l.o>=t.from&&l.o<=t.to)}</div>`).join(''):''}</section>
  <section class="sec"><h2>🏆 Thi cuối khoá</h2><div class="card"><p style="margin-top:0">Em bấm <b>Mở bài thi</b>, trang thi sẽ hỏi mật khẩu. Em nhập đúng <b>mật khẩu</b> ghi bên cạnh rồi bấm <b>OK</b> nhé!</p><div class="grid">${EXAMS.map(e=>`<div class="isl exam" style="min-height:0"><span class="big">⏱️</span><span class="n">${e.topic}</span><h3>${e.title}</h3><p>Mật khẩu:</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="bx" style="font-size:30px;background:#fff;color:#4b3bb8;border-radius:14px;padding:2px 14px;letter-spacing:2px">${e.pw}</span><button class="chip" data-cp="${e.pw}" style="color:var(--ink)">📋 Sao chép</button></div><a class="btn sun" style="margin-top:12px;text-decoration:none" href="${e.url}" target="_blank" rel="noopener">Mở bài thi ➜</a></div>`).join('')}</div></div></section>`;
- app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{beep('tap');go(b.dataset.go)});app.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>{beep('tap');go('game-'+b.dataset.gl)});
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{beep('tap');go(b.dataset.go)});app.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>{beep('tap');go('game-'+b.dataset.gl)});const gs=$('#gshop');if(gs)gs.onclick=()=>go('game-shop');
  app.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.cp).then(()=>{b.textContent='✔ Đã chép'}).catch(()=>{b.textContent='Hãy tự gõ nhé'})});
  $('#go1').onclick=()=>{const n=LESSONS.find(l=>!(p.lessons[l.id]||{}).stars)||LESSONS[0];go(n.id)};
  $('#hist').onclick=()=>go('ket-qua');
