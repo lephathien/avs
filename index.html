@@ -89,6 +89,8 @@ table.tb{width:100%;border-collapse:separate;border-spacing:0 10px}
 .bubble b{display:block;font:800 14px "Baloo 2",sans-serif;color:var(--sky)}
 .bubble .caret{display:none;width:3px;height:1.1em;background:var(--sky);vertical-align:-3px;margin-left:2px;animation:blinkc .7s steps(1) infinite}
 .bubble.typing .caret{display:inline-block}@keyframes blinkc{50%{opacity:0}}
+.fmt-bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.fmt-bar button{min-height:46px;border-radius:12px;border:2px solid #cfdcf0;background:#f5f9ff;color:#1d2a4d;padding:6px 14px;font-weight:700}.fmt-bar button.on{background:#fff6d8;border-color:#ffc93c}
+.fmt-box{min-height:150px;border:3px dashed #cfdcf0;border-radius:18px;background:#fff;display:grid;place-items:center;padding:16px;text-align:center;overflow:hidden}
 /* slide AVS */
 .sl{border-radius:22px;overflow:hidden;box-shadow:0 10px 0 var(--line);border:2px solid var(--line);background:#fff}
 .sl>img{display:block;width:100%;aspect-ratio:16/9}
@@ -145,7 +147,7 @@ button.gm-opt:hover:not(:disabled){transform:translateY(-3px)}
 .wh-val{font-weight:800;margin-top:10px;min-height:28px}
 .wh-hint{background:light-dark(#fff6d8,#3b3420);border:3px dashed var(--sun);border-radius:16px;padding:10px 14px;font-weight:700}
 .wh-board{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:14px 0}
-.wh-word{display:flex;gap:5px}.wh-word span{width:clamp(30px,5vw,42px);aspect-ratio:.8;border-radius:10px;background:var(--grape);display:grid;place-items:center;font:800 clamp(20px,3vw,28px) "Baloo 2";color:#fff;box-shadow:0 4px 0 #5a43c9}
+.wh-word{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.wh-word span{width:clamp(30px,5vw,42px);aspect-ratio:.8;border-radius:10px;background:var(--grape);display:grid;place-items:center;font:800 clamp(20px,3vw,28px) "Baloo 2";color:#fff;box-shadow:0 4px 0 #5a43c9}
 .wh-word span.on{background:#fff;color:var(--grape);border:3px solid var(--grape);animation:pop .4s}
 .wh-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
 .wh-keys button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font:800 18px "Baloo 2";box-shadow:0 3px 0 var(--line)}.wh-keys button:disabled{opacity:.3}
@@ -384,6 +386,29 @@ quiz:[
  {t:'multi',q:'Bạn có thể sử dụng thông tin nào để kiểm tra độ tin cậy của một trang Web? (chọn 3)',o:['Tác giả (Author)','Tiêu đề (Title)','Ngày (Date)','Cách trình bày (Layout)'],a:[0,1,2]},
  {t:'one',q:'Nhi thích đọc các bài báo trực tuyến. Cô ấy chỉ muốn đọc các bài báo dựa trên sự thật, không phải ý kiến. Câu hỏi nào có thể giúp Nhi xác định các bài báo dựa trên thực tế?',o:['Ai đã viết bài báo?','Kiểu phông chữ nào đã được sử dụng?','Bài viết có hình ảnh không?','Bài viết dài bao nhiêu?'],a:0},
  {t:'part',q:'Chạm vào biểu tượng ngôi sao để đánh dấu trang này.',a:'star'}
+]},
+{id:'b17',n:'Bài 17',title:'Tài liệu và bản trình chiếu',sub:'Văn bản, hình ảnh, phông chữ, định dạng, tài liệu và bản trình chiếu',color:'linear-gradient(135deg,#8a6cff,#c06cff)',icon:'📄',
+slides:[
+{s:'17-1'},{s:'17-2'},{s:'17-3'},{s:'17-4'},{s:'17-5'},
+ {h:'Thử tay: định dạng chữ',html:`<p>Bấm các nút để đổi <b>phông chữ</b>, <b>kiểu chữ</b>, <b>cỡ chữ</b> và <b>màu</b> nhé!</p><div class="fmt-bar"><button data-f="font">🔤 Đổi phông chữ</button><button data-f="b"><b>B</b> Đậm</button><button data-f="i"><i>I</i> Nghiêng</button><button data-f="u"><u>U</u> Gạch chân</button><button data-f="up">A+ Cỡ to</button><button data-f="down">A− Cỡ nhỏ</button><button data-f="color">🎨 Màu chữ</button></div><div class="fmt-box"><span id="fmtx">Em yêu tin học!</span></div><div class="say" id="fmtsay">Phông chữ: Times New Roman · Cỡ: 32</div>`,init:initFmt},
+ {s:'17-6'},{s:'17-7'},{s:'17-8'}
+],
+quiz:[
+ {t:'one',q:'Em hãy cho biết, đây là loại tập tin gì?',img:'doc-file',o:['Một bài trình chiếu (A Slide Presentation)','Một tài liệu (A Document)','Một trang tính (A Spreadsheet)','Một trang Web (A Web page)'],a:1},
+ {t:'one',q:'Em hãy cho biết, cần sử dụng phần mềm ứng dụng nào để tạo ra các chữ cái tiêu chuẩn thay vì sử dụng máy đánh chữ?',o:['Một ứng dụng bảng tính','Một ứng dụng CAD','Một ứng dụng trình chiếu','Một ứng dụng xử lý văn bản'],a:3},
+ {t:'one',q:'Em hãy cho biết, tài liệu điện tử có đặc điểm gì?',o:['Giúp bảo vệ môi trường bằng cách giảm lãng phí giấy','Phải luôn luôn được in','Là những tài liệu đã được in và phân phối','Không có điều nào ở trên'],a:0},
+ {t:'one',q:'Bạn nên sử dụng ứng dụng nào để hiển thị ảnh, bản đồ và Video từ kỳ nghỉ hè của mình cho các bạn trong lớp học của bạn xem?',o:['Bài trình chiếu (Slide Presentation)','Tài liệu (Document)','Trang tính (Spreadsheet)','Áp phích (Poster)'],a:0},
+ {t:'one',q:'Bạn đang tạo một áp phích trên máy tính. Bạn muốn thay đổi giao diện của các chữ cái và số trong tiêu đề áp phích. Bạn nên thay đổi điều gì?',o:['Phông chữ (The Font)','Lề (The Margin)','Kích thước trang (The page size)','Dãn cách đoạn văn (The paragraph spacing)'],a:0},
+ {t:'one',q:'Trong tình huống nào, một bản trình chiếu kĩ thuật số (Digital Presentation) sẽ hữu ích nhất?',o:['Phát biểu trước khán giả','Viết một bài luận cho trường học','Gửi tin nhắn văn bản cho một nhóm người'],a:0},
+ {t:'one',q:'Trong tình huống nào thì một tài liệu (Document) sẽ hữu ích hơn một bản trình chiếu (Presentation)?',o:['Phát biểu trước khán giả','Viết một bài luận cho trường học','Gửi tin nhắn văn bản cho một nhóm người'],a:1},
+ {t:'match',q:'Ghép mỗi thuật ngữ với định nghĩa đúng.',p:[['Trình chiếu (Presentation)','Một phần mềm được sử dụng để hiển thị thông tin trong trình chiếu'],['Tài liệu','Một loại tập tin được tạo bởi một phần mềm ứng dụng; có thể được thao tác bởi ứng dụng đó'],['Phông chữ (Font)','Một tập hợp các ký tự kiểu chữ có thể in hoặc hiển thị; xác định hình dạng, kích thước của các chữ cái, số và ký tự đặc biệt'],['Định dạng (Formatting)','Cách thông tin sẽ được nhìn thấy ở dạng cuối cùng khi được in hoặc hiển thị'],['Hình ảnh (Image)','Một hình ảnh hoặc đồ họa được lưu trữ dưới dạng điện tử']]},
+ {t:'one',q:'Văn bản (Text) là gì?',o:['Thông tin được tạo ra từ chữ viết và các kí tự để trao đổi với nhau','Những gì chúng ta nghe được bằng tai','Một bức ảnh chụp phong cảnh','Một đoạn Video ngắn'],a:0},
+ {t:'one',q:'Hình ảnh (Image) là gì?',o:['Những gì chúng ta thấy được thông qua thị giác','Các chữ cái và con số','Âm thanh của bài hát','Danh sách trang Web đã truy cập'],a:0},
+ {t:'multi',q:'Phông chữ có thể khác nhau ở những điểm nào? (chọn 3)',o:['Kiểu chữ (thường hoặc đậm)','Hình dáng chữ (thẳng hoặc nghiêng)','Kích cỡ chữ','Mùi của chữ'],a:[0,1,2]},
+ {t:'one',q:'Thao tác thay đổi kiểu dáng, kích thước, màu sắc, cách trình bày cho tài liệu đẹp hơn, dễ đọc hơn gọi là gì?',o:['Định dạng (Format)','Xoá (Delete)','Tìm kiếm (Search)','Đánh dấu trang (Bookmark)'],a:0},
+ {t:'one',q:'Tài liệu được tạo ra từ chương trình máy tính được gọi là gì?',o:['Tập tin (File)','Thẻ (Tab)','Thanh địa chỉ (Address Bar)','Trình duyệt (Browser)'],a:0},
+ {t:'one',q:'Một bản trình chiếu gồm nhiều…',o:['Trang chiếu (Slides)','Trang tính (Sheets)','Thẻ trình duyệt (Tabs)','Bookmarks'],a:0},
+ {t:'multi',q:'Phần mềm nào dùng để tạo bản trình chiếu? (chọn 2)',o:['Microsoft PowerPoint','WPS Presentation','Máy tính bỏ túi (Calculator)','Lịch sử duyệt Web (History)'],a:[0,1]}
 ]}];
 
 const SAY={
@@ -411,7 +436,16 @@ b16:['Tiết 3 tới rồi! Hôm nay mình học Lịch sử duyệt Web và Boo
  'Cách 2: bấm dấu ba chấm ở góc phải, rồi chọn History. Hai bước thôi!',
  'Trang lịch sử cho em biết ngày, giờ và danh sách các trang em đã vào đó!',
  'Trang nào em thích thì đánh dấu lại để mở nhanh nha. Chrome gọi là Bookmarks, Edge gọi là Favorites!',
- 'Đánh dấu trang nè: mở trang, bấm ngôi sao hoặc Ctrl + D, đặt tên, chọn Done. Xong rồi đó! 🎉']};
+ 'Đánh dấu trang nè: mở trang, bấm ngôi sao hoặc Ctrl + D, đặt tên, chọn Done. Xong rồi đó! 🎉'],
+b17:['Bài 17 tới rồi! Hôm nay Bông dạy em về Tài liệu và Bản trình chiếu nha 📄',
+ 'Bài có 6 khái niệm: Văn bản, Hình ảnh, Phông chữ, Định dạng, Tài liệu và Bản trình chiếu. Đi thôi!',
+ 'Văn bản là thông tin làm từ chữ viết và kí tự. Sách, báo, tin nhắn, lá thư đều có văn bản đó!',
+ 'Hình ảnh là những gì mắt em nhìn thấy được: hoa, cún con, xe đua… Đẹp quá trời luôn!',
+ 'Phông chữ là kiểu chữ nè: có chữ đậm, chữ nghiêng, chữ to, chữ nhỏ. Mỗi phông một vẻ!',
+ 'Đến lượt em làm "nhà thiết kế" nè! Bấm các nút để đổi phông, kiểu, cỡ và màu chữ nha 🎨',
+ 'Định dạng là làm đẹp tài liệu: đổi kiểu chữ, cỡ chữ, màu sắc, cách trình bày cho dễ đọc hơn!',
+ 'Tài liệu chứa văn bản, hình ảnh, âm thanh, video… Tạo bằng máy tính thì gọi là Tập tin (File) nha!',
+ 'Bản trình chiếu gồm nhiều trang chiếu (Slide), làm bằng PowerPoint hay WPS để kể chuyện, chia sẻ kiến thức!']};
 /* Bài thi cuối khoá: học sinh tự mở link IIG và nhập mật khẩu */
 const EXAMS=[
  {id:'t1',title:'Test 1',topic:'Chủ đề 1',url:'https://ic3review.iigvietnam.edu.vn/newdata/GS6SparkL1/GS6SparkL1-CD1-T1%20%28Published%29/index.html',pw:'25103011'},
@@ -494,6 +528,9 @@ function typeSay(t){clearInterval(typeT);const el=$('#say');if(!el)return;const 
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return fin();
  typeT=setInterval(()=>{if(!document.body.contains(el))return clearInterval(typeT);el.textContent+=ch[k++]||'';if(k%3===0&&sound)beepSoft();if(k>=ch.length)fin()},38)}
 function beepSoft(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=700+Math.random()*300;g.gain.setValueAtTime(.025,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.05);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.06)}catch(e){}}
+function initFmt(){const t=$('#fmtx'),say=$('#fmtsay');const F=['Times New Roman','Arial','Comic Sans MS','Georgia','Courier New','Baloo 2'],COLS=['#1d2a4d','#ff6b8b','#3aa0ff','#2ecf9a','#ff9f43','#8a6cff'];let st={f:0,b:0,i:0,u:0,s:32,c:0};
+ const draw=()=>{t.style.cssText=`font-family:"${F[st.f]}",serif;font-weight:${st.b?800:400};font-style:${st.i?'italic':'normal'};text-decoration:${st.u?'underline':'none'};font-size:${st.s}px;color:${COLS[st.c]}`;say.textContent=`Phông chữ: ${F[st.f]} · Cỡ: ${st.s}${st.b?' · Đậm':''}${st.i?' · Nghiêng':''}${st.u?' · Gạch chân':''}`};
+ document.querySelectorAll('.fmt-bar button').forEach(b=>b.onclick=()=>{const k=b.dataset.f;if(k==='font')st.f=(st.f+1)%F.length;if(k==='b'||k==='i'||k==='u'){st[k]=1-st[k];b.classList.toggle('on',!!st[k])}if(k==='up')st.s=Math.min(64,st.s+6);if(k==='down')st.s=Math.max(14,st.s-6);if(k==='color')st.c=(st.c+1)%COLS.length;beep('tap');draw()});draw()}
 function initParts(){const say=$('#partsay');const show=k=>{const p=PARTS.find(x=>x[0]===k);if(!p)return;document.querySelectorAll('#bwparts .pt').forEach(e=>e.classList.toggle('hl',e.dataset.p===k&&!!e.dataset.k));document.querySelectorAll('.parts button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));say.textContent=p[1]+'. '+p[2]+': '+p[3];beep('tap')};
  document.querySelectorAll('#bwparts .pt').forEach(e=>e.onclick=()=>show(e.dataset.p));document.querySelectorAll('.parts button').forEach(b=>b.onclick=()=>show(b.dataset.p))}
 function initPlay(){const bw=$('#bwplay'),say=$('#playsay');let tabs=['🌐 Google','📘 IC3'],on=0,n=1;const names=['🎨 Vẽ tranh','📚 Truyện','🧮 Toán vui','🎵 Âm nhạc','🌍 Bản đồ'];

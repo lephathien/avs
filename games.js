@@ -58,6 +58,7 @@ function prep(q,n){let ks=q.o.map((_,k)=>k);const wr=C.shuffle(ks.filter(k=>k!==
 const KEYWORDS={
  b14:[['BROWSER','Chương trình giúp em truy cập các trang Web (Trình duyệt Web)'],['URL','Địa chỉ duy nhất của mỗi trang Web'],['ADDRESS BAR','Nơi nhập địa chỉ trang Web, ở phần đầu cửa sổ trình duyệt'],['SEARCH BOX','Khung để gõ từ khoá tìm kiếm'],['SAFARI','Trình duyệt Web của Apple'],['FIREFOX','Trình duyệt Web của Mozilla'],['CHROME','Trình duyệt Web của Google'],['EDGE','Trình duyệt Web của Microsoft'],['TITLE','Tiêu đề trang Web, mô tả ngắn gọn nội dung trang'],['ENTER','Phím em nhấn sau khi gõ URL']],
  b15:[['TAB','Thẻ trình duyệt, giúp mở nhiều trang Web cùng lúc'],['NEW TAB','Ctrl + T dùng để mở cái này'],['CLOSE','Ctrl + W dùng để làm việc này với thẻ (tiếng Anh)'],['WINDOW','Cửa sổ trình duyệt (tiếng Anh)'],['BROWSER','Trình duyệt Web (tiếng Anh)']],
+ b17:[['TEXT','Văn bản, thông tin làm từ chữ viết và kí tự (tiếng Anh)'],['IMAGE','Hình ảnh, những gì ta thấy bằng mắt (tiếng Anh)'],['FONT','Phông chữ (tiếng Anh)'],['FORMAT','Định dạng, làm đẹp tài liệu (tiếng Anh)'],['DOCUMENT','Tài liệu (tiếng Anh)'],['PRESENTATION','Bản trình chiếu (tiếng Anh)'],['SLIDE','Một trang chiếu trong bản trình chiếu'],['FILE','Tập tin, tài liệu tạo ra từ chương trình máy tính'],['POWERPOINT','Phần mềm tạo bản trình chiếu của Microsoft']],
  b16:[['HISTORY','Lịch sử duyệt Web, mở bằng Ctrl + H'],['BOOKMARKS','Tên của tính năng đánh dấu trang trong Google Chrome'],['FAVORITES','Tên của tính năng đánh dấu trang trong Microsoft Edge'],['DONE','Nút em chọn để hoàn thành đánh dấu trang'],['FOLDER','Thư mục để cất trang đã đánh dấu (tiếng Anh)'],['BOOKMARK BAR','Thanh chứa các trang Web đã được đánh dấu']]};
 const PUZZLE_IMG={b14:'s14',b15:'s20',b16:'s29',all:'s12'};
 
@@ -67,7 +68,8 @@ const GAMELIST=[
  {id:'dua-xe',lesson:'b14',name:'Đua xe tri thức',icon:'🏎️',color:'linear-gradient(135deg,#ff4d4d,#ff9f43)',desc:'Lái xe vào làn có đáp án đúng để tăng tốc, về đích trước xe Robot!'},
  {id:'ban-bong',hidden:true,name:'Bắn bóng bay',icon:'🎈',color:'linear-gradient(135deg,#8a6cff,#ff6bd5)',desc:'Chạm vào quả bóng mang đáp án đúng trước khi bóng bay mất!'},
  {id:'vong-quay',lesson:'b15',name:'Vòng quay may mắn',icon:'🎡',color:'linear-gradient(135deg,#2ecf9a,#3aa0ff)',desc:'Quay vòng quay, đoán từng chữ cái của từ khoá tin học.'},
- {id:'chuong-vang',lesson:'b16',name:'Leo tháp chuông vàng',icon:'🔔',color:'linear-gradient(135deg,#ffc93c,#ff9f43)',desc:'Trả lời đúng liên tiếp để leo lên đỉnh tháp và rung chuông vàng!'}];
+ {id:'chuong-vang',lesson:'b16',name:'Leo tháp chuông vàng',icon:'🔔',color:'linear-gradient(135deg,#ffc93c,#ff9f43)',desc:'Trả lời đúng liên tiếp để leo lên đỉnh tháp và rung chuông vàng!'},
+ {id:'vong-quay-17',type:'vong-quay',lesson:'b17',name:'Vòng quay từ khoá',icon:'🎯',color:'linear-gradient(135deg,#8a6cff,#c06cff)',desc:'Quay vòng quay, đoán từ khoá tiếng Anh về tài liệu và bản trình chiếu.'}];
 G.list=GAMELIST.filter(g=>!g.hidden);   // bỏ hidden:true để mở lại game
 const done=lid=>{const p=C.prog();return lid==='all'?C.LESSONS.every(l=>p.lessons[l.id]):!!p.lessons[lid]};
 G.anyDone=()=>{C=C||window.IC3;return C.LESSONS.some(l=>done(l.id))};
@@ -100,7 +102,7 @@ G.open=function(rest){C=window.IC3;stop();
  $('#gback').onclick=()=>C.go('game');$('#gstart').onclick=()=>{try{ac()}catch(e){}play(g,g.lesson)}};
 function hub(){C.app.innerHTML=`<div class="gm-top"><button class="btn ghost" id="gback">← Trang chủ</button></div><section class="sec" style="margin-top:0"><h2>🎮 Game mini: mỗi bài một game</h2><div class="grid">${G.list.map(card).join('')}</div></section>`;
  $('#gback').onclick=()=>C.go('');C.app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>C.go('game-'+b.dataset.g))}
-function play(g,lid){stop();({'xep-hinh':puzzle,'dua-xe':race,'ban-bong':balloons,'vong-quay':wheel,'chuong-vang':tower})[g.id](g,lid);scrollTo(0,0)}
+function play(g,lid){stop();({'xep-hinh':puzzle,'dua-xe':race,'ban-bong':balloons,'vong-quay':wheel,'chuong-vang':tower})[g.type||g.id](g,lid);scrollTo(0,0)}
 
 /* ================= 1. XẾP HÌNH ================= */
 function puzzle(g,lid){G.cur='calm';startMusic('calm');const N=3,img=`slides/${PUZZLE_IMG[lid]}.webp`;const qs=bank(lid);let qi=0,placed=0,score=0,tray=[],sel=null,wrong=0;const order=C.shuffle([...Array(N*N).keys()]);let next=0;
