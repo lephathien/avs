@@ -1,6 +1,6 @@
 /* Chế độ offline: lưu bài học, slide và game vào máy */
 importScripts('assets.js');
-const CACHE='ic3nhi-v2';
+const CACHE='ic3nhi-v3';
 const CORE=['./','index.html','games.js','more.js','assets.js','img/avs-logo.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('ic3nhi-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

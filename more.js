@@ -247,32 +247,64 @@ quiz:[
  'Mở trình duyệt, vào trang tìm kiếm, gõ từ khoá rồi nhấn Enter là xong! Làm bài nha 🚀'
 ]);
 
+
+/* ===== Thử tay cho Bài 18 ===== */
+const snd=k=>{try{beep(k)}catch(e){}};
+const q1=x=>document.querySelector(x);
+const WICON=`<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><rect x="10" y="6" width="32" height="36" rx="5" fill="#41a5ee"/><rect x="10" y="6" width="32" height="12" rx="5" fill="#2b7cd3"/><rect x="4" y="14" width="22" height="22" rx="4" fill="#185abd"/><text x="15" y="31" font-size="15" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">W</text></svg>`;
+const T18A={h:'Thử tay: mở Word và tạo tài liệu mới',html:`<p>Nhấp <b>2 lần</b> vào biểu tượng Word, rồi chọn <b>Blank document</b> nhé!</p><div class="mw" id="mwA"></div><div class="say" id="mwAsay">Bắt đầu: nhấp đúp vào Word trên màn hình nền!</div>`,init:initOpenWord};
+function initOpenWord(){const box=q1('#mwA'),say=q1('#mwAsay');
+ const desk=()=>{box.innerHTML=`<div class="mw-desk"><button class="mw-ico" id="mwIco">${WICON}<span>Word</span></button></div>`;const b=q1('#mwIco');
+  let t0=0,opened=false;const open=()=>{if(opened)return;opened=true;snd('ok');say.textContent='Word đang khởi động…';box.innerHTML=`<div class="mw-splash">${WICON}<b>Word</b><i></i></div>`;setTimeout(()=>{if(document.body.contains(box))home()},1300)};
+  b.onclick=()=>{const t=Date.now();if(t-t0<600)return open();t0=t;b.classList.add('sel');say.textContent='Nhấp 1 lần mới chọn thôi. Nhấp nhanh 2 lần nha!';snd('tap')};b.ondblclick=open};
+ const home=()=>{box.innerHTML=`<div class="mw-win"><div class="mw-side"><b>Word</b><span class="on">🏠 Home</span><span>📄 New</span><span>📂 Open</span></div><div class="mw-main"><p class="mw-hi">Good morning</p><div class="mw-tiles"><button data-t="blank"><i class="pg"></i>Blank document</button><button data-t="tpl"><i class="pg tp"></i>Mẫu thiệp</button><button data-t="tpl"><i class="pg tp2"></i>Mẫu báo cáo</button></div></div></div>`;say.textContent='Word mở rồi! Giờ chọn Blank document (trang trắng).';
+  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(b.dataset.t==='tpl'){snd('tap');say.textContent='Đây là mẫu Templates, đẹp lắm! Nhưng thử chọn Blank document nha.';return}snd('win');doc()})};
+ const doc=()=>{box.innerHTML=`<div class="mw-win doc"><div class="mw-rib"><span>File</span><span class="on">Home</span><span>Insert</span><span>Layout</span></div><div class="mw-page" contenteditable="true" spellcheck="false" id="mwPg"></div></div>`;say.textContent='Tuyệt! Trang trắng đã sẵn sàng. Gõ thử tên em vào trang nhé ✍️';const pg=q1('#mwPg');pg.focus();pg.oninput=()=>{say.textContent='Giỏi quá! Em vừa soạn thảo văn bản đầu tiên 🎉'}};
+ desk()}
+const T18B={h:'Thử tay: đặt tên và lưu tài liệu',html:`<p>Chọn hoặc gõ một <b>tên</b>, rồi bấm <b>💾 Lưu</b> (hoặc nhấn <kbd>Ctrl</kbd>+<kbd>S</kbd>).</p><div class="mw-save"><div class="mw-bar">💾 Save As</div><label class="mw-lb">Tên tài liệu<input id="mwName" maxlength="300" autocomplete="off" placeholder="Gõ tên ở đây"><span>.docx</span></label><div class="mw-chips"><button>IC3_gs6</button><button>IC3/gs6</button><button>Bai tap?</button><button>Thiep_sinh_nhat</button><button>"Lop 5"</button></div><button class="btn sun" id="mwSave">💾 Lưu</button><div class="mw-files" id="mwFiles"><b>📁 Đã lưu:</b> <span>chưa có</span></div></div><div class="say" id="mwBsay">Thử bấm một tên rồi bấm Lưu nào!</div>`,init:initSave};
+function initSave(){const inp=q1('#mwName'),say=q1('#mwBsay'),files=q1('#mwFiles span'),got=[];
+ document.querySelectorAll('.mw-chips button').forEach(b=>b.onclick=()=>{inp.value=b.textContent;snd('tap');inp.focus()});
+ const save=()=>{let v=inp.value.trim().replace(/\.docx$/i,'');const bad=[...v].find(c=>'\\/:*?"<>|'.includes(c));
+  if(!v){snd('bad');say.textContent='Chưa có tên! Gõ hoặc chọn một tên nha.';say.className='say no';return}
+  if(v.length>255){snd('bad');say.textContent='Tên dài quá 255 kí tự rồi! Ngắn gọn thôi nha.';say.className='say no';return}
+  if(bad){snd('bad');say.textContent=`Sai rồi! Tên có kí tự đặc biệt ${bad} nên không lưu được.`;say.className='say no';return}
+  snd('ok');if(!got.includes(v))got.push(v);files.textContent=got.map(x=>x+'.docx').join(' · ');say.textContent=`Đúng rồi! Đã lưu ${v}.docx ✔`;say.className='say'};
+ q1('#mwSave').onclick=save;inp.onkeydown=e=>{if(e.key==='Enter')save()};
+ const key=e=>{if(!document.body.contains(inp))return document.removeEventListener('keydown',key);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save()}};document.addEventListener('keydown',key)}
+
 /* ===== BÀI 18: LÀM QUEN MICROSOFT WORD ===== */
 add({id:'b18',o:18,n:'Bài 18',title:'Làm quen Microsoft Word',sub:'Chức năng, khởi động Word, tạo, lưu, đặt tên và mở tài liệu',icon:'📝',
-slides:S('18',[{n:1,q:1},{n:2,q:1},{n:3,w:12},{n:4,w:12},{n:5,w:12},6,{n:7,w:12},{n:8,w:12},{n:9,w:12},{n:10,w:12},{n:11,w:12},{n:12,w:12},{n:13,w:12}]),
+slides:[...S('18',[{n:1,q:1},{n:2,q:1},{n:3,w:12},{n:4,w:10},{n:5,w:12},{n:6,w:6},{n:7,w:15},{n:8,w:10},{n:9,w:12}]),T18A,...S('18',[{n:10,w:12},{n:11,w:15}]),T18B,...S('18',[{n:12,w:12},{n:13,w:10}])],
 quiz:[
  {t:'one',q:'Microsoft Word dùng để làm gì?',o:['Tạo tài liệu và xử lý văn bản','Tạo bảng tính','Duyệt Web','Chỉnh sửa video'],a:0},
- {t:'one',q:'Làm chữ cái tiêu chuẩn, dùng phần mềm nào?',o:['Ứng dụng xử lý văn bản','Ứng dụng bảng tính','Ứng dụng trình chiếu','Ứng dụng CDA'],a:0},
- {t:'one',q:'Tài liệu điện tử có đặc điểm gì?',o:['Giảm lãng phí giấy, bảo vệ môi trường','Phải luôn được in','Đã in và phân phối','Không có điều nào'],a:0},
- {t:'one',q:'Phím tắt để LƯU tài liệu?',o:['Ctrl + S','Ctrl + P','Ctrl + Z','Ctrl + A'],a:0},
+ {t:'multi',q:'MS Word giúp em làm những việc nào? (chọn 3)',o:['Soạn thảo văn bản','Chèn hình ảnh, bảng biểu','Lưu, in và chia sẻ tài liệu','Chơi game trực tuyến'],a:[0,1,2]},
+ {t:'one',q:'Khởi động Word trên màn hình nền (Desktop) bằng cách nào?',o:['Nhấp đúp (2 lần) vào biểu tượng Word','Nhấp chuột phải 1 lần','Nhấn phím Esc','Kéo biểu tượng vào thùng rác'],a:0},
+ {t:'order',q:'Sắp xếp các bước mở Word bằng thanh Taskbar.',o:['Nhấp vào khung tìm kiếm trên Taskbar','Gõ từ "Word"','Nhấp chuột trái vào Word trong kết quả','Cửa sổ Word mở ra']},
+ {t:'one',q:'Muốn tạo một tài liệu mới, trắng tinh, em chọn gì?',o:['Blank document','Templates','Open','Save As'],a:0},
+ {t:'one',q:'Những tài liệu thiết kế sẵn, đẹp mắt trong Word gọi là gì?',o:['Mẫu (Templates)','Thẻ (Tabs)','Thư mục (Folder)','Thanh Ribbon'],a:0},
+ {t:'match',q:'Nối cho đúng nhé!',p:[['Ctrl + S','Lưu tài liệu'],['Ctrl + F12','Mở tài liệu'],['Blank document','Tài liệu trắng'],['Templates','Tài liệu mẫu']]},
  {t:'one',q:'Tên tài liệu nào ĐÚNG?',o:['IC3_gs6.docx','"IC3/gs6".docx','IC3?gs6.docx','IC3:gs6.docx'],a:0},
- {t:'one',q:'Mẫu tài liệu có sẵn đẹp mắt gọi là gì?',o:['Templates','Tabs','Folder','Ribbon'],a:0},
- {t:'one',q:'Phím tắt để MỞ tài liệu?',o:['Ctrl + O hoặc Ctrl + F12','Ctrl + S','Ctrl + N','Ctrl + W'],a:0},
- {t:'one',q:'Khởi động Word nhanh trên Desktop?',o:['Nhấp đúp vào biểu tượng Word','Nhấp chuột phải 1 lần','Nhấn phím Esc','Rút điện'],a:0},
- {t:'one',q:'Tài liệu mới trắng gọi là gì?',o:['Blank document','Template','Backstage','Ribbon'],a:0}
+ {t:'one',q:'Tên tài liệu dài tối đa bao nhiêu kí tự?',o:['255 kí tự','10 kí tự','50 kí tự','Không giới hạn'],a:0},
+ {t:'one',q:'Trong tên IC3_gs6.docx, phần ".docx" gọi là gì?',o:['Phần mở rộng','Phần tên','Thư mục','Phông chữ'],a:0},
+ {t:'one',q:'Mở tài liệu cách 1: chọn File rồi chọn gì?',o:['Open','Save','Print','Close'],a:0},
+ {t:'one',q:'Em hãy cho biết, cần sử dụng phần mềm ứng dụng nào để tạo ra các chữ cái tiêu chuẩn thay vì sử dụng máy đánh chữ?',o:['Một ứng dụng bảng tính','Một ứng dụng trình chiếu','Một ứng dụng CDA','Một ứng dụng xử lý văn bản'],a:3},
+ {t:'one',q:'Em hãy cho biết, tài liệu điện tử có đặc điểm gì?',o:['Phải luôn được in','Không có điều nào ở trên','Là những tài liệu đã được in và phân phối','Giúp bảo vệ môi trường bằng cách giảm lãng phí giấy'],a:3},
+ {t:'one',q:'Em hãy cho biết, đây là loại tập tin gì?',img:'doc-file',o:['Một tài liệu','Một trang tính','Một bài trình chiếu','Một trang web'],a:0}
 ]},[
  'Chào em! Hôm nay mình làm quen với Microsoft Word nha 📝',
- '3 phần: chức năng của Word, cách khởi động và các thao tác tạo, lưu, đặt tên tài liệu!',
- 'Word giúp em soạn thảo, định dạng văn bản, chèn hình, bảng, biểu đồ và in ấn, chia sẻ!',
- 'Cách 1: nhấp đúp vào biểu tượng Word trên Desktop. Word mở ra liền!',
- 'Cách 2: gõ "Word" vào ô tìm kiếm trên Taskbar rồi nhấp vào kết quả.',
- 'Còn nhiều cách khác để mở Word nữa, em thử khám phá nha!',
- 'Có thể mở từ Start Menu, File Explorer, Taskbar, hoặc hộp Run nữa đó!',
- 'Tạo tài liệu mới: nhấp vào Blank document, trang trắng hiện ra liền!',
- 'Muốn đẹp nhanh thì chọn mẫu Templates có sẵn rồi nhấn Create nha!',
- 'Lưu tài liệu: File → Save, nút Save trên thanh truy cập nhanh, hoặc Ctrl + S!',
- 'Đặt tên ngắn gọn, không quá 255 kí tự, không dùng kí tự đặc biệt như / : ? " < >',
- 'Mở tài liệu: File → Open → chọn tài liệu gần đây hoặc Browse!',
+ 'Bài có 3 phần: Word làm được gì, cách mở Word, và tạo, lưu, đặt tên tài liệu!',
+ 'Word giúp em soạn thảo, định dạng chữ, chèn hình, bảng và in, chia sẻ tài liệu!',
+ 'Cách 1: nhấp đúp (2 lần) vào biểu tượng Word trên Desktop. Mở liền!',
+ 'Cách 2: gõ "Word" vào ô tìm kiếm trên Taskbar, rồi nhấp vào kết quả.',
+ 'Còn nhiều cách khác nữa đó, em thử khám phá nha 🔍',
+ 'Mở Word từ Start, File Explorer, Taskbar hoặc hộp Run cũng được!',
+ 'Tạo tài liệu mới: bấm Blank document là có trang trắng!',
+ 'Muốn đẹp nhanh? Chọn mẫu Templates rồi bấm Create nha!',
+ 'Tới lượt em! Nhấp đúp mở Word, rồi tạo trang trắng nhé 🖱️',
+ 'Lưu bài có 3 cách: File → Save, nút 💾, hoặc Ctrl + S!',
+ 'Tên ngắn gọn, không quá 255 kí tự, không có / : ? " < > nha!',
+ 'Thử đặt tên và lưu nào! Tên nào sai, Cú Bông sẽ nhắc 🦉',
+ 'Mở tài liệu: File → Open, rồi chọn Recent hoặc Browse!',
  'Hoặc nhấn Ctrl + F12 để mở nhanh. Giỏi lắm! Làm bài thôi ✍️'
 ]);
 
