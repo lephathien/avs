@@ -408,8 +408,8 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 </svg>
 
 <script src="more.js?v=8"></script>
-<script src="word19.js?v=4"></script>
-<script src="games.js?v=10"></script>
+<script src="word19.js?v=5"></script>
+<script src="games.js?v=11"></script>
 <script>
 {
 /* ================= DỮ LIỆU ================= */
@@ -587,6 +587,9 @@ b17:['Bài 17 tới rồi! Hôm nay Bông dạy em về Tài liệu và Bản tr
  'Bản trình chiếu gồm nhiều trang chiếu (Slide), dùng để thuyết trình, kể chuyện, báo cáo kết quả!',
  'Tạo bản trình chiếu bằng PowerPoint, WPS, Google Slides… Bên trái là các Slide, ở giữa là nội dung, dưới cùng là vùng ghi chú!']};
 const gameOpen=id=>!!(window.GAMES&&GAMES.unlockedLesson(id));
+/* Chỉ hiện những bài này cho học sinh (để trống [] là hiện tất cả). Điểm cũ vẫn giữ nguyên. */
+const SHOW=['b19'];
+const vis=()=>SHOW.length?LESSONS.filter(l=>SHOW.includes(l.id)):LESSONS;
 const TOPICS=[{name:'💻 Chủ đề 1: Máy tính, thiết bị và an toàn',from:1,to:12},{name:'🌐 Chủ đề 2: Thông tin trực tuyến',from:13,to:16},{name:'📄 Chủ đề 3: Tài liệu, Word và PowerPoint',from:17,to:27}];
 /* Ghép thêm các bài từ giáo án (more.js) và xếp theo số bài */
 {const O={b14:14,b15:15,b16:16,b17:17};LESSONS.forEach(l=>{if(l.o==null)l.o=O[l.id]||99});if(window.MORE_LESSONS){LESSONS.push(...MORE_LESSONS);Object.assign(SAY,MORE_SAY)}LESSONS.sort((a,b)=>a.o-b.o)}
@@ -624,9 +627,10 @@ $('#home').onclick=()=>go('');
 function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
 function route(){if(TIMER){clearInterval(TIMER);TIMER=null}window.GAMES&&GAMES.stop();setWho();const h=location.hash.slice(1);scrollTo(0,0);
  if(!ST)return welcome();
- if(h==='game'||h.startsWith('game-'))return window.GAMES?GAMES.open(h.replace(/^game-?/,'')):home();
- const L=LESSONS.find(l=>h===l.id);if(L)return lesson(L);
- const Q=LESSONS.find(l=>h===l.id+'-quiz');if(Q)return quiz(Q);
+ const V=vis(),hid=id=>!V.some(l=>l.id===id);
+ if(h==='game'||h.startsWith('game-')){const g=h.replace(/^game-?/,'');if(LESSONS.some(l=>l.id===g)&&hid(g))return home();return window.GAMES?GAMES.open(g):home()}
+ const L=V.find(l=>h===l.id);if(L)return lesson(L);
+ const Q=V.find(l=>h===l.id+'-quiz');if(Q)return quiz(Q);
  if(h==='ket-qua')return history();
  home()}
 addEventListener('hashchange',route);
@@ -639,16 +643,16 @@ function welcome(){app.innerHTML=`<section class="card hero"><div><h1>Chào bạ
  $('#f').onsubmit=e=>{e.preventDefault();const n=$('#nm').value.trim().replace(/\s+/g,' '),c=$('#cl').value.trim();if(n.length<2){$('#er').textContent='Em hãy nhập họ và tên nhé!';$('#nm').focus();return}if(!c){$('#er').textContent='Em hãy nhập lớp nhé!';$('#cl').focus();return}ST={name:n,cls:c};store.set('ic3nhi_student',ST);beep('win');route()};$('#nm').focus()}
 
 /* ================= TRANG CHỦ ================= */
-function home(){const p=prog();const tot=LESSONS.reduce((s,l)=>s+((p.lessons[l.id]||{}).stars||0),0);
+function home(){const p=prog();const VL=vis();const tot=VL.reduce((s,l)=>s+((p.lessons[l.id]||{}).stars||0),0);
  app.innerHTML=`<section class="card hero"><div><h1>Xin chào, ${esc(ST.name.split(' ').pop())}!</h1><p>Học xong mỗi bài, em làm trắc nghiệm để nhận sao ⭐. Làm xong trắc nghiệm sẽ mở ngay phần <b>Học qua game</b> của bài đó. Phần <b>Thi cuối khoá</b> ở cuối trang nhé!</p>
- <div class="hud"><span class="chip">⭐ ${tot} / ${LESSONS.length*3} sao</span></div>
+ <div class="hud"><span class="chip">⭐ ${tot} / ${VL.length*3} sao</span></div>
  <div class="row" style="justify-content:flex-start"><button class="btn" id="go1">Học tiếp ➜</button><button class="btn ghost" id="hist">📋 Kết quả của em</button><button class="btn ghost" id="out">Đổi học sinh</button></div></div><div>${owl(tot>=6?'grad':'happy')}</div></section>
- <section class="sec"><h2>🏝️ Các bài học</h2>${TOPICS.map(t=>`<h3 class="topic">${t.name}</h3><div class="grid">${LESSONS.filter(l=>l.o>=t.from&&l.o<=t.to).map(l=>{const r=p.lessons[l.id]||{};return`<button class="isl" style="background:${l.color}" data-go="${l.id}"><span class="big">${l.icon}</span><span class="n">${l.n}</span><h3>${l.title}</h3><p>${l.sub}</p>${gameOpen(l.id)?`<span class="isl-g" role="button" tabindex="0" data-gl="${l.id}">🎮 Học qua game</span>`:''}<span class="st">${starStr(r.stars||0)}${r.best!=null?` <small style="font-size:15px">Điểm cao nhất: ${r.best}</small>`:''}</span></button>`}).join('')}</div>`).join('')}</section>
+ <section class="sec"><h2>🏝️ Các bài học</h2>${TOPICS.filter(t=>VL.some(l=>l.o>=t.from&&l.o<=t.to)).map(t=>`<h3 class="topic">${t.name}</h3><div class="grid">${VL.filter(l=>l.o>=t.from&&l.o<=t.to).map(l=>{const r=p.lessons[l.id]||{};return`<button class="isl" style="background:${l.color}" data-go="${l.id}"><span class="big">${l.icon}</span><span class="n">${l.n}</span><h3>${l.title}</h3><p>${l.sub}</p>${gameOpen(l.id)?`<span class="isl-g" role="button" tabindex="0" data-gl="${l.id}">🎮 Học qua game</span>`:''}<span class="st">${starStr(r.stars||0)}${r.best!=null?` <small style="font-size:15px">Điểm cao nhất: ${r.best}</small>`:''}</span></button>`}).join('')}</div>`).join('')}</section>
  
  <section class="sec"><h2>🏆 Thi cuối khoá</h2><div class="card"><p style="margin-top:0">Em bấm <b>Mở bài thi</b>, trang thi sẽ hỏi mật khẩu. Em nhập đúng <b>mật khẩu</b> ghi bên cạnh rồi bấm <b>OK</b> nhé!</p><div class="grid">${EXAMS.map(e=>`<div class="isl exam" style="min-height:0"><span class="big">⏱️</span><span class="n">${e.topic}</span><h3>${e.title}</h3><p>Mật khẩu:</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="bx" style="font-size:30px;background:#fff;color:#4b3bb8;border-radius:14px;padding:2px 14px;letter-spacing:2px">${e.pw}</span><button class="chip" data-cp="${e.pw}" style="color:var(--ink)">📋 Sao chép</button></div><a class="btn sun" style="margin-top:12px;text-decoration:none" href="${e.url}" target="_blank" rel="noopener">Mở bài thi ➜</a></div>`).join('')}</div></div></section>`;
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{beep('tap');go(b.dataset.go)});app.querySelectorAll('[data-gl]').forEach(b=>{b.onclick=e=>{e.stopPropagation();beep('tap');go('game-'+b.dataset.gl)};b.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();e.preventDefault();go('game-'+b.dataset.gl)}}});const gs=$('#gshop');if(gs)gs.onclick=()=>go('game-shop');
  app.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.cp).then(()=>{b.textContent='✔ Đã chép'}).catch(()=>{b.textContent='Hãy tự gõ nhé'})});
- $('#go1').onclick=()=>{const n=LESSONS.find(l=>!(p.lessons[l.id]||{}).stars)||LESSONS[0];go(n.id)};
+ $('#go1').onclick=()=>{const n=VL.find(l=>!(p.lessons[l.id]||{}).stars)||VL[0];go(n.id)};
  $('#hist').onclick=()=>go('ket-qua');
  $('#out').onclick=()=>{const m=modal(`<h3>Đổi học sinh?</h3><p>Điểm của ${esc(ST.name)} vẫn được giữ trên máy này.</p><div class="row"><button class="btn ghost" id="no">Ở lại</button><button class="btn pink" id="yes">Đổi</button></div>`);m.querySelector('#no').onclick=()=>m.remove();m.querySelector('#yes').onclick=()=>{m.remove();ST=null;store.set('ic3nhi_student',null);go('')}}}
 
@@ -748,7 +752,7 @@ function history(){const p=prog();const log=(p.log||[]).slice().reverse();
  `;
  $('#bk').onclick=()=>go('')}
 
-window.IC3={LESSONS,go,owl,confetti,shuffle,esc,prog,saveProg,app,sound:()=>sound};
+window.IC3={LESSONS,vis,go,owl,confetti,shuffle,esc,prog,saveProg,app,sound:()=>sound};
 route();
 }
 

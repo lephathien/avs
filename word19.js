@@ -415,6 +415,8 @@ L.quiz=[
  {t:'one',q:'Trên Quick Access Toolbar, nút mũi tên cong sang trái ↶ dùng để làm gì?',o:['Hoàn tác (Undo): quay lại bước trước','Lưu tài liệu','In tài liệu','Đóng Word'],a:0},
  {t:'one',q:'Muốn thêm một nút vào Quick Access Toolbar, em bấm vào đâu?',o:['Mũi tên nhỏ ▾ ở cuối thanh','Thanh tiêu đề','Thanh trạng thái','Nút Đóng'],a:0}
 ];
+/* Gộp thêm câu trắc nghiệm của Bài 18 vào Bài 19 (ôn cả hai bài) */
+const B18=(window.MORE_LESSONS||[]).find(l=>l.id==='b18');if(B18)L.quiz=L.quiz.concat(B18.quiz);
 window.MORE_SAY.b19=[
  'Bài 19! Hôm nay mình cùng Cú Bông làm thiệp sinh nhật trong Word nha 🎂',
  'Bài có 4 phần: hậu trường, các vùng màn hình, ScreenTips và Quick Access Toolbar!',
