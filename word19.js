@@ -212,13 +212,13 @@ const vidSlide=ep=>{ep.skip=()=>isDone(ep.id);return{h:`🎬 Tập ${ep.n}: ${ep
 
 const L=(window.MORE_LESSONS||[]).find(l=>l.id==='b19');if(!L)return;
 const S=n=>({s:'18-'+n});
-L.title='Khám phá giao diện Word (bản thử)';
-L.slides=[{s:'18-17',q:1},{s:'18-18',q:1},vidSlide(EP[0]),vidSlide(EP[1]),{s:'18-19',w:10},{s:'18-20',w:15},{s:'18-21',w:12},{s:'18-22',w:12}];
+L.title='Khám phá giao diện Word (bản thử có phim)';
+L.slides=[vidSlide(EP[0]),vidSlide(EP[1]),{s:'18-17',q:1},{s:'18-18',q:1},{s:'18-19',w:10},{s:'18-20',w:15},{s:'18-21',w:12},{s:'18-22',w:12}];
 window.MORE_SAY.b19=[
- 'Bài 19! Hôm nay mình cùng Cú Bông làm thiệp sinh nhật trong Word nha 🎂',
- 'Bài có 4 phần: hậu trường, các vùng màn hình, ScreenTips và Quick Access Toolbar!',
- 'Tập 1: xem phim rồi giúp Cú Bông mở cánh cửa bí mật nha!',
+ 'Tập 1: bấm ▶ Xem phim, rồi giúp Cú Bông mở cánh cửa bí mật nha!',
  'Tập 2: dẫn Cú Bông đi thăm năm căn phòng trong hậu trường!',
+ 'Bài 19! Mình cùng Cú Bông làm thiệp sinh nhật trong Word nha 🎂',
+ 'Bài có 4 phần: hậu trường, các vùng màn hình, ScreenTips và Quick Access Toolbar!',
  'Chốt lại: Backstage view là nơi tạo mới, lưu, mở, in và chia sẻ tài liệu!',
  'Màn hình Word có thẻ File, thanh truy cập nhanh, thanh tiêu đề, thẻ Ribbon, vùng soạn thảo…',
  'Đưa chuột vào nút lệnh sẽ hiện ScreenTip cho biết công dụng và phím tắt đó!',
