@@ -645,7 +645,10 @@ $('#home').onclick=()=>go('');
 
 /* ================= ĐIỀU HƯỚNG ================= */
 function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
-function route(){if(TIMER){clearInterval(TIMER);TIMER=null}window.GAMES&&GAMES.stop();setWho();const h=location.hash.slice(1);scrollTo(0,0);
+/* Tạm ẩn trang: CLOSED=true là học sinh chỉ thấy thông báo tạm nghỉ (thêm ?gv vào địa chỉ để giáo viên xem). Điểm vẫn giữ nguyên. */
+const CLOSED=true;
+function closedPage(){app.innerHTML=`<section class="card hero"><div><h1>Lớp học đang tạm nghỉ 🦉💤</h1><p>Cú Bông đang chuẩn bị bài mới. Em quay lại khi cô giáo mở lớp nhé!</p><p>Điểm và nông trại của em vẫn được giữ nguyên.</p></div><div>${owl('happy')}</div></section>`}
+function route(){if(CLOSED&&!/[?&]gv\b/.test(location.search)){window.GAMES&&GAMES.stop();return closedPage()}if(TIMER){clearInterval(TIMER);TIMER=null}window.GAMES&&GAMES.stop();setWho();const h=location.hash.slice(1);scrollTo(0,0);
  if(!ST)return welcome();
  const V=vis(),hid=id=>!V.some(l=>l.id===id);
  if(h==='game'||h.startsWith('game-')){const g=h.replace(/^game-?/,'');if(LESSONS.some(l=>l.id===g)&&hid(g))return home();return window.GAMES?GAMES.open(g):home()}
