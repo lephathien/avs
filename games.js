@@ -112,6 +112,7 @@ const GAMELIST=[
  {id:'lat-the',name:'Lật thẻ trí nhớ',icon:'🃏',color:'linear-gradient(135deg,#ff6b8b,#ffb020)',desc:'Lật thẻ tìm cặp từ tiếng Anh và nghĩa tiếng Việt. Ai nhớ giỏi nhất?'},
  {id:'to-mau',name:'Tô màu vui nhộn',icon:'🖍️',color:'linear-gradient(135deg,#3ccf91,#ffd43b)',desc:'Trả lời đúng để mở hộp màu mới, tô thật đẹp bức tranh!'},
  {id:'ve-tranh',name:'Hoạ sĩ nhí',icon:'🎨',color:'linear-gradient(135deg,#8a6cff,#3aa0ff)',desc:'Vẽ tranh theo đề bài, trả lời đúng để mở thêm màu và hình dán!'},
+ {id:'nong-trai',name:'Nông trại vui vẻ',icon:'🌾',color:'linear-gradient(135deg,#7bd35a,#ffb020)',desc:'Gieo hạt, tưới cây, nuôi gà bò, bán nông sản. Chơi lâu dài, lần sau vào chơi tiếp!'},
  {id:'xep-hinh',hidden:true,name:'Xếp hình bí ẩn',icon:'🧩',color:'linear-gradient(135deg,#ff9f43,#ff6b8b)',desc:'Trả lời đúng để nhận mảnh ghép, ghép lại thành bức tranh trong bài học.'}];
 G.list=GAMELIST.filter(g=>!g.hidden);   // bỏ hidden:true để mở lại game
 const UNLOCK_ALL=false;  // true = mở khoá tất cả game để xem thử
@@ -142,7 +143,7 @@ G.open=function(rest){C=window.IC3;stop();if(rest==='shop')return shopPage();if(
  $('#gshop').onclick=()=>C.go('game-shop');$('#gback').onclick=()=>C.go('');C.app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{try{ac()}catch(e){}play(G.list.find(x=>x.id===b.dataset.g),L.id)})};
 function hub(){C.app.innerHTML=`<div class="gm-top"><button class="btn ghost" id="gback">← Trang chủ</button></div><section class="sec" style="margin-top:0"><h2>🎮 Học qua game</h2><p class="gsub">Chúng ta ôn tập qua các game nhỏ vui nhộn 🎉</p><div class="row" style="justify-content:flex-start">${G.shopBtn()}</div><div class="grid">${G.cards()}</div></section>`;$('#gshop').onclick=()=>C.go('game-shop');
  $('#gback').onclick=()=>C.go('');C.app.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>C.go('game-'+b.dataset.gl))}
-function play(g,lid){stop();({'xep-hinh':puzzle,'dua-xe':race,'ban-bong':balloons,'vong-quay':wheel,'chuong-vang':tower,'khung-long':dino,'cau-ca':fishing,'phi-thuyen':space,'ran':snake,'chuot-chui':mole,'lat-the':memory,'to-mau':coloring,'ve-tranh':drawing})[g.id](g,lid);scrollTo(0,0)}
+function play(g,lid){stop();({'xep-hinh':puzzle,'dua-xe':race,'ban-bong':balloons,'vong-quay':wheel,'chuong-vang':tower,'khung-long':dino,'cau-ca':fishing,'phi-thuyen':space,'ran':snake,'chuot-chui':mole,'lat-the':memory,'to-mau':coloring,'ve-tranh':drawing,'nong-trai':farm})[g.id](g,lid);scrollTo(0,0)}
 
 /* tiện ích cho các game hành động */
 function cvsSetup(){const cv=$('#cv'),x=cv.getContext('2d');const o={cv,x,W:0,H:0};const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;o.W=r.width;o.H=r.height;cv.width=o.W*d;cv.height=o.H*d;x.setTransform(d,0,0,d,0,0)};fit();if(G._rs)removeEventListener('resize',G._rs);G._rs=fit;addEventListener('resize',fit);return o}
@@ -430,6 +431,92 @@ function memory(g,lid){G.cur='calm';startMusic('calm');const pairs=kwPool(lid,6)
  els.forEach(e=>e.onclick=()=>{if(lock||e.classList.contains('up'))return;sfx('tick');e.classList.add('up');open.push(e);if(open.length<2)return;moves++;$('#mm').textContent=moves;const [a,b]=open;const A=cards[+a.dataset.k],B=cards[+b.dataset.k];
   if(A.i===B.i){open=[];found++;score+=10;sfx('ok');a.classList.add('got');b.classList.add('got');$('#mf').textContent=found;$('#ms').textContent=score;if(found===pairs.length){const bonus=Math.max(0,30-(moves-pairs.length)*3);later(()=>endScreen(g,lid,score+bonus,'Trí nhớ siêu đỉnh! 🧠✨',`Em lật hết ${pairs.length} cặp sau ${moves} lượt (thưởng ${bonus} điểm).`,true,'memo'),700)}}
   else{lock=true;sfx('bad');later(()=>{a.classList.remove('up');b.classList.remove('up');open=[];lock=false},900)}})}
+
+
+/* ================= NÔNG TRẠI (chơi lâu, lưu lại) ================= */
+const SEEDS=[
+ {id:'carrot',e:'🥕',n:'Cà rốt',cost:2,sell:6,t:20,lv:1},
+ {id:'corn',e:'🌽',n:'Ngô',cost:5,sell:12,t:40,lv:2},
+ {id:'tomato',e:'🍅',n:'Cà chua',cost:10,sell:22,t:70,lv:3},
+ {id:'straw',e:'🍓',n:'Dâu tây',cost:15,sell:35,t:100,lv:4},
+ {id:'pump',e:'🎃',n:'Bí ngô',cost:25,sell:60,t:150,lv:5},
+ {id:'flower',e:'🌻',n:'Hoa hướng dương',cost:40,sell:90,t:200,lv:6}];
+const ANIMALS=[
+ {id:'chick',e:'🐔',n:'Gà',p:'egg',pe:'🥚',pn:'Trứng',price:60,sell:12,t:45,lv:2},
+ {id:'cow',e:'🐄',n:'Bò',p:'milk',pe:'🥛',pn:'Sữa',price:200,sell:35,t:90,lv:4},
+ {id:'sheep',e:'🐑',n:'Cừu',p:'wool',pe:'🧶',pn:'Len',price:350,sell:55,t:120,lv:6}];
+const ITEMS={};SEEDS.forEach(s=>ITEMS[s.id]={e:s.e,n:s.n,sell:s.sell});ANIMALS.forEach(a=>ITEMS[a.p]={e:a.pe,n:a.pn,sell:a.sell});
+const xpFor=n=>10*n*(n+1);   // điểm kinh nghiệm cần để lên cấp n+1
+function farm(g,lid){G.cur='calm';startMusic('calm');
+ const P=C.prog();const F=P.farm=P.farm||{money:20,water:5,fert:0,xp:0,lv:1,plots:[],animals:[],barn:{},orders:[],qi:0,right:0,streak:0};
+ while(F.plots.length<12)F.plots.push(F.plots.length<4?{}:null);
+ let sel=F.sel||'carrot',qBusy=false,qWait=0,lastVisit=Date.now(),msgT=null;
+ const save=()=>{const p=C.prog();p.farm=F;C.saveProg(p)};
+ const seed=id=>SEEDS.find(s=>s.id===id);
+ const maxPlots=()=>Math.min(12,4+2*(F.lv-1));
+ const QS=C.shuffle(bank(lid).filter(q=>q.o&&q.o.length>=2));
+ // tính cây lớn theo thời gian thật (cả lúc tắt máy); cây khát nước ở nửa đường thì đứng lại
+ const grow=(pl,now)=>{if(!pl||!pl.s)return;const S=seed(pl.s),full=S.t*1000;const dt=Math.max(0,now-(pl.last||now));pl.last=now;if(pl.g>=full)return;const half=full/2;
+  let g2=pl.g+dt;if(!pl.wet&&g2>=half)g2=Math.max(pl.g,half);pl.g=Math.min(full,g2)};
+ const state=pl=>{if(!pl)return'lock';if(!pl.s)return'empty';const full=seed(pl.s).t*1000;if(pl.g>=full)return'ready';if(!pl.wet&&pl.g>=full/2)return'thirsty';return'grow'};
+ const newOrder=()=>{const pool=[...SEEDS.filter(s=>s.lv<=F.lv).map(s=>s.id),...ANIMALS.filter(a=>F.animals.some(x=>x.k===a.id)).map(a=>a.p)];const it=pool[Math.random()*pool.length|0];const n=2+(Math.random()*3|0);return{it,n,pay:Math.round(ITEMS[it].sell*n*1.6),xp:Math.round(ITEMS[it].sell*n/3)}};
+ while(F.orders.length<2)F.orders.push(newOrder());
+ shell(g,lid,`<div class="fm-hud"><span class="chip">🪙 <b id="fmM"></b></span><span class="chip">💧 <b id="fmW"></b></span><span class="chip">🧪 <b id="fmF"></b></span><span class="chip fm-lv">⭐ Cấp <b id="fmL"></b><i><b id="fmX"></b></i></span></div>
+  <div class="fm-msg" id="fmMsg">Chào mừng em đến nông trại! 🌾</div>
+  <div class="fm-act"><button class="btn mint" id="fmQ">🪣 Lấy nước (trả lời câu hỏi)</button><button class="btn sun" id="fmSell">🏪 Bán hết kho</button></div>
+  <div class="fm-seeds" id="fmSeeds"></div>
+  <div class="fm-grid" id="fmGrid"></div>
+  <h3 class="fm-h">🐾 Chuồng thú</h3><div class="fm-pens" id="fmPens"></div>
+  <div class="fm-two"><div><h3 class="fm-h">📦 Kho</h3><div class="fm-barn" id="fmBarn"></div></div><div><h3 class="fm-h">📋 Đơn hàng</h3><div class="fm-ord" id="fmOrd"></div></div></div>
+  <p class="gm-tip">Chọn hạt rồi bấm ô đất để gieo. Cây khát 💧 thì bấm để tưới. Cây chín thì bấm để thu hoạch. Trả lời câu hỏi để có nước và phân bón 🧪!</p>
+  <div class="fm-qbox" id="fmQB" hidden></div>`);
+ const msg=t=>{const m=$('#fmMsg');if(!m)return;m.textContent=t;m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop')};
+ const fx=(el,t)=>{if(!el)return;const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='fm-fly';f.textContent=t;f.style.left=r.left+r.width/2+'px';f.style.top=r.top+scrollY+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)};
+ const addXP=n=>{F.xp+=n;while(F.xp>=xpFor(F.lv)){F.lv++;sfx('win');C.confetti();const news=[...SEEDS.filter(s=>s.lv===F.lv).map(s=>s.e+' '+s.n),...ANIMALS.filter(a=>a.lv===F.lv).map(a=>a.e+' '+a.n)];msg(`🎉 Lên cấp ${F.lv}! Mở thêm ô đất${news.length?' và '+news.join(', '):''}!`)}};
+ const drawHud=()=>{$('#fmM').textContent=F.money;$('#fmW').textContent=F.water;$('#fmF').textContent=F.fert;$('#fmL').textContent=F.lv;const prev=F.lv>1?xpFor(F.lv-1):0;$('#fmX').style.width=Math.min(100,(F.xp-prev)/(xpFor(F.lv)-prev)*100)+'%'};
+ const drawSeeds=()=>{$('#fmSeeds').innerHTML=SEEDS.map(s=>s.lv<=F.lv?`<button class="fm-sd${sel===s.id?' on':''}" data-sd="${s.id}">${s.e}<small>${s.n}<br>${s.cost}🪙 · ${s.t}s</small></button>`:`<button class="fm-sd lk" disabled>🔒<small>Cấp ${s.lv}</small></button>`).join('');
+  C.app.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{sel=b.dataset.sd;F.sel=sel;sfx('tick');drawSeeds();msg('Đã chọn hạt '+seed(sel).e+' '+seed(sel).n+'. Bấm ô đất trống để gieo!')})};
+ const plotHTML=(pl,i)=>{const st=state(pl);if(st==='lock'){const can=i<maxPlots();const price=30*(i-3);return`<button class="fm-pl lock" data-pl="${i}">${can?`🔒<small>Mua đất<br>${price}🪙</small>`:`🔒<small>Cấp ${Math.ceil((i-3)/2)+1}</small>`}</button>`}
+  if(st==='empty')return`<button class="fm-pl empty" data-pl="${i}"><small>Đất trống</small></button>`;
+  const S=seed(pl.s),full=S.t*1000,pc=pl.g/full,left=Math.ceil((full-pl.g)/1000);
+  const icon=st==='ready'?S.e:pc<.25?'🌱':pc<.6?'🌿':'🪴';
+  return`<button class="fm-pl ${st}" data-pl="${i}"><span class="ic">${icon}</span>${st==='ready'?'<small>Thu hoạch!</small>':st==='thirsty'?'<small>💧 Khát nước!</small>':`<small>${left}s</small>`}<i class="bar"><b style="width:${pc*100}%"></b></i></button>`};
+ // cập nhật tại chỗ, không vẽ lại cả lưới để bé bấm không bị trượt
+ const patch=(box,html,bind)=>{const t=document.createElement('div');t.innerHTML=html;const nw=[...t.children],old=[...box.children];
+  if(nw.length!==old.length||nw.some((n,i)=>n.tagName!==old[i].tagName||n.dataset.k!==old[i].dataset.k)){box.innerHTML='';nw.forEach(n=>box.appendChild(n));bind(box);return}
+  nw.forEach((n,i)=>{const o=old[i];if(o.className!==n.className)o.className=n.className;if(o.innerHTML!==n.innerHTML)o.innerHTML=n.innerHTML;o.disabled=n.disabled})};
+ const drawGrid=()=>{const gEl=$('#fmGrid');if(!gEl)return;patch(gEl,F.plots.map(plotHTML).join(''),bx=>bx.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>tapPlot(+b.dataset.pl,b)))};
+ const drawPens=()=>{const now=Date.now();patch($('#fmPens'),F.animals.map((a,i)=>{const A=ANIMALS.find(x=>x.id===a.k),ready=now-a.last>=A.t*1000,left=Math.ceil((A.t*1000-(now-a.last))/1000);return`<button class="fm-an${ready?' ready':''}" data-k="an${i}" data-an="${i}"><span class="ic">${A.e}</span>${ready?`<b class="pr">${A.pe}</b><small>Nhặt ${A.pn}!</small>`:`<small>${left}s</small>`}</button>`}).join('')+
+  ANIMALS.map(A=>A.lv<=F.lv?(F.animals.filter(x=>x.k===A.id).length<2?`<button class="fm-an buy" data-k="b${A.id}" data-buy="${A.id}"><span class="ic">${A.e}</span><small>Mua ${A.n}<br>${A.price}🪙</small></button>`:''):`<button class="fm-an buy" data-k="l${A.id}" disabled><span class="ic">🔒</span><small>${A.n}: cấp ${A.lv}</small></button>`).join(''),bx=>{
+  bx.querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>{const a=F.animals[+b.dataset.an],A=ANIMALS.find(x=>x.id===a.k);if(Date.now()-a.last<A.t*1000){sfx('tick');msg(`${A.e} ${A.n} đang làm việc, chờ chút nha!`);return}a.last=Date.now();F.barn[A.p]=(F.barn[A.p]||0)+1;addXP(2);sfx('coin');fx(b,'+1 '+A.pe);save();drawAll()});
+  bx.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const A=ANIMALS.find(x=>x.id===b.dataset.buy);if(F.money<A.price){sfx('bad');msg(`Cần ${A.price}🪙 để mua ${A.n}. Bán nông sản để có thêm xu nha!`);return}F.money-=A.price;F.animals.push({k:A.id,last:Date.now()});sfx('win');msg(`Chào mừng ${A.e} ${A.n} đến nông trại!`);save();drawAll()})})};
+ const drawBarn=()=>{const ks=Object.keys(F.barn).filter(k=>F.barn[k]>0);$('#fmBarn').innerHTML=ks.length?ks.map(k=>`<span class="chip">${ITEMS[k].e} ${F.barn[k]}</span>`).join(''):'<small>Kho đang trống</small>'};
+ let ordH='';const drawOrd=()=>{const h=F.orders.map((o,i)=>{const have=F.barn[o.it]||0,ok=have>=o.n;return`<div class="fm-o"><span>${ITEMS[o.it].e} × ${o.n} <small>(có ${have})</small></span><b>${o.pay}🪙</b><button class="btn ${ok?'pink':'ghost'}" data-od="${i}" ${ok?'':'disabled'}>Giao</button></div>`}).join('');if(h===ordH)return;ordH=h;$('#fmOrd').innerHTML=h;
+  C.app.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{const o=F.orders[+b.dataset.od];if((F.barn[o.it]||0)<o.n)return;F.barn[o.it]-=o.n;F.money+=o.pay;addXP(o.xp);F.orders[+b.dataset.od]=newOrder();sfx('win');fx(b,'+'+o.pay+'🪙');msg('Giao hàng thành công! Khách rất vui 😊');save();drawAll()})};
+ const drawAll=()=>{if(!$('#fmGrid'))return;drawHud();drawSeeds();drawGrid();drawPens();drawBarn();drawOrd()};
+ function tapPlot(i,b){const pl=F.plots[i],st=state(pl);
+  if(st==='lock'){if(i>=maxPlots()){sfx('bad');msg('Lên cấp cao hơn để mở ô đất này nha!');return}const price=30*(i-3);if(F.money<price){sfx('bad');msg(`Cần ${price}🪙 để mua ô đất này.`);return}F.money-=price;F.plots[i]={};sfx('coin');msg('Em có thêm một ô đất mới! 🟫')}
+  else if(st==='empty'){const S=seed(sel);if(F.money<S.cost){sfx('bad');msg(`Cần ${S.cost}🪙 để mua hạt ${S.n}. Bán nông sản trong kho nha!`);return}F.money-=S.cost;F.plots[i]={s:S.id,g:0,last:Date.now(),wet:false};sfx('pop');fx(b,'🌱');msg(`Đã gieo ${S.e} ${S.n}!`)}
+  else if(st==='thirsty'){if(F.water<1){sfx('bad');msg('Hết nước rồi! Bấm 🪣 Lấy nước và trả lời câu hỏi nhé.');ask('water');return}F.water--;pl.wet=true;sfx('ok');fx(b,'💧');msg('Tưới nước xong, cây lớn tiếp nè!')}
+  else if(st==='grow'){if(F.fert>0){F.fert--;pl.g=seed(pl.s).t*1000;pl.wet=true;sfx('coin');fx(b,'🧪');msg('Bón phân thần kỳ, cây chín ngay!')}else{sfx('tick');msg('Cây đang lớn. Trả lời đúng 3 câu liền để có phân bón 🧪!')}}
+  else if(st==='ready'){const S=seed(pl.s);F.barn[S.id]=(F.barn[S.id]||0)+1;F.plots[i]={};addXP(Math.ceil(S.sell/3));sfx('coin');fx(b,'+1 '+S.e);msg(`Thu hoạch ${S.e} ${S.n}! Vào kho rồi.`)}
+  save();drawAll()}
+ $('#fmSell').onclick=()=>{let sum=0;Object.keys(F.barn).forEach(k=>{sum+=F.barn[k]*ITEMS[k].sell;F.barn[k]=0});if(!sum){sfx('bad');msg('Kho trống, chưa có gì để bán.');return}F.money+=sum;sfx('win');fx($('#fmSell'),'+'+sum+'🪙');msg(`Bán được ${sum}🪙! Nhớ để dành hàng cho đơn hàng nha.`);save();drawAll()};
+ // câu hỏi: đúng được 3 nước, đúng 3 câu liền được phân bón; sai thì chờ 5 giây
+ function ask(kind){if(qBusy)return;if(Date.now()<qWait){msg('Đợi '+Math.ceil((qWait-Date.now())/1000)+' giây rồi thử lại nha!');return}if(!QS.length)return;qBusy=true;
+  const q=prep(QS[F.qi++%QS.length],4);const box=$('#fmQB');box.hidden=false;
+  box.innerHTML=`<div class="fm-qin"><div class="fm-qh">${kind==='visit'?'🦉 Cú Bông ghé thăm! Trả lời đúng được 30🪙':'🪣 Trả lời đúng để lấy 3 💧'}</div>${`<div class="gm-q">${C.esc(q.q)}</div><div class="gm-opts">${q.o.map((o,k)=>`<button class="gm-opt" data-k="${k}" style="--oc:${COL[k]}"><b>${'ABCD'[k]}</b><span>${C.esc(o)}</span></button>`).join('')}</div>`}${kind==='visit'?'<button class="btn ghost" id="fmSkip">Để sau</button>':''}</div>`;
+  const close=()=>{box.hidden=true;box.innerHTML='';qBusy=false;drawAll()};const sk=$('#fmSkip');if(sk)sk.onclick=close;
+  box.querySelectorAll('.gm-opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;box.querySelectorAll('.gm-opt').forEach(x=>x.disabled=true);
+   if(k===q.a){b.classList.add('ok');sfx('ok');F.right++;F.streak++;if(kind==='visit'){F.money+=30;msg('Đúng rồi! Cú Bông tặng em 30🪙 🎁')}else{F.water+=3;msg('Đúng rồi! +3 💧')}if(F.streak%3===0){F.fert++;msg('Đúng 3 câu liền! Thưởng 1 phân bón 🧪')}addXP(3)}
+   else{b.classList.add('bad');box.querySelector(`.gm-opt[data-k="${q.a}"]`).classList.add('ok');sfx('bad');F.streak=0;qWait=Date.now()+5000;msg('Chưa đúng. Nhớ đáp án màu xanh nha! Đợi 5 giây rồi thử lại.')}
+   save();later(close,k===q.a?900:2200)})}
+ $('#fmQ').onclick=()=>ask('water');
+ // mỗi giây: cây lớn, thú làm việc; khoảng 2 phút có khách ghé hỏi bài
+ const tick=()=>{const now=Date.now();F.plots.forEach(pl=>grow(pl,now));if(!qBusy&&now-lastVisit>120000){lastVisit=now;ask('visit')}if(!$('#fmGrid'))return;drawHud();drawGrid();drawPens();drawOrd()};
+ const now0=Date.now();F.plots.forEach(pl=>grow(pl,now0));save();drawAll();
+ const away=F.seen?Math.round((now0-F.seen)/60000):0;F.seen=now0;if(away>=1)msg(`Chào em quay lại! Em đi vắng ${away} phút, cây đã lớn thêm rồi đó 🌱`);
+ every(tick,1000);every(()=>{F.seen=Date.now();save()},10000)}
 
 /* câu hỏi nhỏ dùng chung cho tô màu / vẽ tranh */
 function miniQ(box,qs,onRight,onDone){let i=0;const ask=()=>{if(i>=qs.length){box.innerHTML='<div class="gm-q">Em đã trả lời hết câu hỏi! Tô vẽ thoả thích nhé 🎨</div>';return onDone&&onDone()}const q=qs[i];
