@@ -113,7 +113,7 @@ const GAMELIST=[
  {id:'to-mau',name:'Tô màu vui nhộn',icon:'🖍️',color:'linear-gradient(135deg,#3ccf91,#ffd43b)',desc:'Trả lời đúng để mở hộp màu mới, tô thật đẹp bức tranh!'},
  {id:'ve-tranh',name:'Hoạ sĩ nhí',icon:'🎨',color:'linear-gradient(135deg,#8a6cff,#3aa0ff)',desc:'Vẽ tranh theo đề bài, trả lời đúng để mở thêm màu và hình dán!'},
  {id:'nong-trai',name:'Nông trại vui vẻ',icon:'🌾',color:'linear-gradient(135deg,#7bd35a,#ffb020)',desc:'Gieo hạt, tưới cây, nuôi gà bò, bán nông sản. Chơi lâu dài, lần sau vào chơi tiếp!'},
- {id:'co-vua',name:'Cờ vua',icon:'♟️',color:'linear-gradient(135deg,#5b6b8a,#1d2a4d)',desc:'Đấu cờ với máy hoặc với bạn. Trả lời đúng để có gợi ý nước đi!'},
+ {id:'co-vua',name:'Cờ vua',icon:'♟️',color:'linear-gradient(135deg,#5b6b8a,#1d2a4d)',desc:'Đấu cờ với máy (Dễ hoặc Vừa). Trả lời đúng để có gợi ý nước đi!'},
  {id:'noi-hinh',name:'Nối hình (kiểu Pikachu)',icon:'🐼',color:'linear-gradient(135deg,#ff9f43,#ffd43b)',desc:'Nối 2 hình giống nhau, đường đi không quá 2 lần rẽ. Qua 3 màn!'},
  {id:'xep-hinh',hidden:true,name:'Xếp hình bí ẩn',icon:'🧩',color:'linear-gradient(135deg,#ff9f43,#ff6b8b)',desc:'Trả lời đúng để nhận mảnh ghép, ghép lại thành bức tranh trong bài học.'}];
 G.list=GAMELIST.filter(g=>!g.hidden);   // bỏ hidden:true để mở lại game
@@ -568,7 +568,7 @@ function search(S,d,a,bt){const ms=legal(S);if(!ms.length)return attacked(S.b,ki
  let v=1e9;for(const m of ms){v=Math.min(v,search(makeMove(S,m),d-1,a,bt));bt=Math.min(bt,v);if(a>=bt)break}return v}
 function bestMove(S,depth){const ms=C.shuffle(legal(S));let best=null,bv=S.turn==='w'?-1e9:1e9;for(const m of ms){const v=search(makeMove(S,m),depth-1,-1e9,1e9);if(S.turn==='w'?v>bv:v<bv){bv=v;best=m}}return best}
 function chess(g,lid){G.cur='calm';startMusic('calm');
- shell(g,lid,`<div class="ch-menu"><h2>♟️ Cờ vua</h2><p>Em muốn chơi thế nào?</p><div class="row"><button class="btn mint" data-md="easy">🤖 Chơi với máy · Dễ</button><button class="btn sun" data-md="mid">🤖 Chơi với máy · Vừa</button><button class="btn pink" data-md="2p">👫 2 bạn cùng máy</button></div><p class="gm-tip">Cứ đi 5 nước, Cú Bông hỏi 1 câu. Trả lời đúng được 💡 gợi ý nước đi hay!</p></div>`);
+ shell(g,lid,`<div class="ch-menu"><h2>♟️ Cờ vua</h2><p>Em muốn chơi thế nào?</p><div class="row"><button class="btn mint" data-md="easy">🤖 Chơi với máy · Dễ</button><button class="btn sun" data-md="mid">🤖 Chơi với máy · Vừa</button></div><p class="gm-tip">Cứ đi 5 nước, Cú Bông hỏi 1 câu. Trả lời đúng được 💡 gợi ý nước đi hay!</p></div>`);
  C.app.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{sfx('tick');start(b.dataset.md)});
  function start(mode){let S=chessNew(),hist=[],sel=-1,moves=[],last=null,hints=1,right=0,asked=0,myMoves=0,over=false,hintM=null,think=false;
   const st=C.app.querySelector('.gm-stage');
