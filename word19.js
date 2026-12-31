@@ -394,6 +394,7 @@ const CHAL={id:'final',n:11,chal:true,title:'Hoàn thành tấm thiệp',v:[],
 const vidSlide=ep=>{ep.skip=()=>isDone(ep.id);return{h:`🎬 Tập ${ep.n}: ${ep.title}`,html:`<div class="wv" id="wv-${ep.id}"></div>`,init:()=>mount(document.getElementById('wv-'+ep.id),ep),gate:true,done:()=>isDone(ep.id)}};
 
 const L=(window.MORE_LESSONS||[]).find(l=>l.id==='b19');if(!L)return;
+L.gameAfterLesson=true; // học xong Bài 19 là mở game, không cần trắc nghiệm
 const V=k=>vidSlide(EP[k]);
 L.slides=[{s:'18-17',q:1},{s:'18-18',q:1},V(0),V(1),{s:'18-19',w:8},V(2),V(3),V(4),V(5),{s:'18-20',w:12},V(6),V(7),{s:'18-21',w:8},V(8),V(9),{s:'18-22',w:8},
  {h:'🏆 Thử thách cuối',html:'<div class="wv" id="wv-final"></div>',init:()=>mount(document.getElementById('wv-final'),CHAL),gate:true,done:()=>isDone('final'),w:3}];
