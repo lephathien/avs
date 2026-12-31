@@ -81,7 +81,7 @@ const KW={
  b16:[['HISTORY','Lịch sử'],['BOOKMARK','Đánh dấu trang'],['FAVORITES','Mục yêu thích'],['DONE','Xong'],['STAR','Ngôi sao']],
  b17:[['TEXT','Văn bản'],['IMAGE','Hình ảnh'],['FONT','Phông chữ'],['DOCUMENT','Tài liệu'],['SLIDE','Trang chiếu'],['FORMAT','Định dạng']],
  b18:[['SAVE','Lưu'],['OPEN','Mở'],['NEW','Tạo mới'],['TEMPLATE','Mẫu có sẵn'],['BLANK','Trang trắng'],['PRINT','In']],
- b19:[['FILE','Thẻ File'],['TITLE','Thanh tiêu đề'],['RIBBON','Thanh lệnh'],['SCREENTIP','Mẹo màn hình'],['BACKSTAGE','Hậu trường'],['TOOLBAR','Thanh công cụ']],
+ b19:[['FILE','Thẻ File'],['TITLE','Thanh tiêu đề'],['RIBBON','Thanh lệnh'],['SCREENTIP','Mẹo màn hình'],['BACKSTAGE','Hậu trường'],['TOOLBAR','Thanh công cụ'],['UNDO','Hoàn tác'],['ZOOM','Phóng to']],
  b20:[['TAB','Thẻ'],['GROUP','Nhóm lệnh'],['ICON','Biểu tượng'],['HOME','Thẻ Trang chủ'],['INSERT','Thẻ Chèn'],['MORE','Thêm']],
  b21:[['ENTER','Xuống dòng'],['DELETE','Xoá bên phải'],['BACKSPACE','Xoá bên trái'],['SHIFT','Phím viết hoa'],['FIND','Tìm kiếm'],['CURSOR','Con trỏ']],
  b22:[['POWERPOINT','Phần mềm trình chiếu'],['SLIDE','Trang chiếu'],['PROJECTOR','Máy chiếu'],['SCREEN','Màn chiếu'],['TEMPLATE','Mẫu'],['PLACEHOLDER','Khung nhập']],
